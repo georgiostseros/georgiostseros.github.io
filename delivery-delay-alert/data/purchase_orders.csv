@@ -1,0 +1,8 @@
+po_number,order_id,brand,supplier_no,supplier_name,supplier_emails,buyer_email,warehouse,incoterm,ordered_items
+4501123,ORD-48213,Fjordline Outdoor,K-20417,Fjordline AS,"ingrid.moe@fjordline.example, orders@fjordline.example",l.brandt@halden-retail.example,NTH,DAP,1840
+4501130,ORD-48220,Arcadia Kids,K-30988,Arcadia Kids GmbH,logistics@arcadia-kids.example,s.okafor@halden-retail.example,EST,DAP,620
+4501141,ORD-48231,Moreno Denim,K-11502,Moreno Denim SL,p.ruiz@moreno-denim.example,m.rossi@halden-retail.example,STH,FCA,3200
+4501150,ORD-48240,Kestrel Home,K-40711,Kestrel Home Ltd,orders@kestrel-home.example,,EST,DAP,410
+4501155,ORD-48245,Lumen Watches,K-55820,Lumen Watches SA,ops@lumen-watches.example,j.novak@halden-retail.example,NTH,DAP,95
+4501160,ORD-48251,Brightwood Living,K-61204,Brightwood BV,shipping@brightwood.example,l.brandt@halden-retail.example,STH,DAP,1250
+4501161,ORD-48252,Solvik Sport,K-70033,Solvik Sport AB,logistics@solvik.example,m.rossi@halden-retail.example,NTH,DAP,2100

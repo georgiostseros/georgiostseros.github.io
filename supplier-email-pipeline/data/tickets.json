@@ -1,0 +1,44 @@
+[
+  {
+    "key": "SUP-2101", "project": "SUP", "issue_type": "Order", "status": "Delivery & booking", "updated": "2026-11-12T09:14:00",
+    "fields": {"brand": "Fjordline Outdoor", "order_id": "ORD 48213", "pos": "4501123, 4501124", "supplier_no": "K-20417",
+               "supplier_email": "Ingrid Moe (ingrid.moe@fjordline.example) + orders@fjordline.example", "buyer": ["L. Brandt"],
+               "buyer_email": "l.brandt@halden-retail.example", "items": 1840, "order_type": "Standard", "incoterm": "DAP",
+               "warehouse": "NTH", "delivery_date": "2026-11-26"}
+  },
+  {
+    "key": "SUP-2102", "project": "SUP", "issue_type": "Order", "status": "Delivery & booking", "updated": "2026-11-12T10:02:00",
+    "fields": {"brand": "Arcadia Kids", "order_id": "ORD-48220", "pos": "4501130", "supplier_no": "K-30988",
+               "supplier_email": "logistics@arcadia-kids.example; sales@arcadia-kids.example", "buyer": ["S. Okafor"],
+               "buyer_email": "s.okafor@halden-retail.example", "items": 620, "order_type": "Order confirmation", "incoterm": "DAP",
+               "warehouse": "EST", "delivery_date": "2026-12-01"}
+  },
+  {
+    "key": "SUP-2103", "project": "SUP", "issue_type": "Order", "status": "Delivery & booking", "updated": "2026-11-12T11:30:00",
+    "fields": {"brand": "Moreno Denim", "order_id": "ORD-48231", "pos": "4501141, 4501142, 4501143", "supplier_no": "K-11502",
+               "supplier_email": "Pablo Ruiz (p.ruiz@moreno-denim.example)", "buyer": ["M. Rossi"],
+               "buyer_email": "m.rossi@halden-retail.example", "items": 3200, "order_type": "Standard", "incoterm": "FCA",
+               "warehouse": "STH", "delivery_date": "2026-12-03"}
+  },
+  {
+    "key": "SUP-2104", "project": "SUP", "issue_type": "Order", "status": "Delivery & booking", "updated": "2026-11-13T08:45:00",
+    "fields": {"brand": "Kestrel Home", "order_id": "ORD-48240", "pos": "4501150", "supplier_no": "K-40711",
+               "supplier_email": "orders@kestrel-home.example", "buyer": [],
+               "buyer_email": null, "items": 410, "order_type": "Standard", "incoterm": "DAP",
+               "warehouse": "EST", "delivery_date": "2026-11-27"}
+  },
+  {
+    "key": "SUP-2105", "project": "SUP", "issue_type": "Order", "status": "Waiting for supplier", "updated": "2026-11-13T09:10:00",
+    "fields": {"brand": "Lumen Watches", "order_id": "ORD-48245", "pos": "4501155", "supplier_no": "K-55820",
+               "supplier_email": "ops@lumen-watches.example", "buyer": ["J. Novak"],
+               "buyer_email": "j.novak@halden-retail.example", "items": 95, "order_type": "Standard", "incoterm": "DAP",
+               "warehouse": "NTH", "delivery_date": "2026-12-02"}
+  },
+  {
+    "key": "SUP-2106", "project": "SUP", "issue_type": "Return", "status": "Delivery & booking", "updated": "2026-11-13T10:20:00",
+    "fields": {"brand": "Arcadia Kids", "order_id": "ORD-48199", "pos": "4501101", "supplier_no": "K-30988",
+               "supplier_email": "logistics@arcadia-kids.example", "buyer": ["S. Okafor"],
+               "buyer_email": "s.okafor@halden-retail.example", "items": 44, "order_type": "Standard", "incoterm": "DAP",
+               "warehouse": "EST", "delivery_date": "2026-11-25"}
+  }
+]

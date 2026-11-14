@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgios Tseros · Ops Automation Portfolio</title>
+<meta name="description" content="Supply chain and operations automation: a live demo of an ops control panel with AI agents, plus Python, SQL and Apps Script code samples. All data invented.">
+<meta property="og:title" content="Georgios Tseros · Ops Automation Portfolio">
+<meta property="og:description" content="Live demo of an ops control panel with AI agents, plus Python, SQL and Apps Script code samples.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://georgiostseros.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16202c;
+  --paper:#f3f4f2;
+  --panel:#ffffff;
+  --line:#d9dcdf;
+  --muted:#5d6670;
+  --accent:#c4541c;
+  --accent-soft:#f6e3d8;
+  --ok:#2f7d4f; --ok-soft:#e1f1e7;
+  --warn:#a86a00; --warn-soft:#fbefd2;
+  --bad:#b4342a; --bad-soft:#f8e0dd;
+  --info:#2c5d8f; --info-soft:#e0eaf5;
+  --bar:#16202c; --bar-text:#f3f4f2;
+  --f-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7eaee; --paper:#11171e; --panel:#19212b; --line:#2c3743; --muted:#9aa5b1;
+    --accent:#f08a4b; --accent-soft:#3a2518;
+    --ok:#6fcf97; --ok-soft:#1c3226; --warn:#f2c14e; --warn-soft:#3a2f14;
+    --bad:#f08a80; --bad-soft:#3d1f1c; --info:#8fb8e8; --info-soft:#1c2a3b;
+    --bar:#0b1016; --bar-text:#e7eaee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7eaee; --paper:#11171e; --panel:#19212b; --line:#2c3743; --muted:#9aa5b1;
+  --accent:#f08a4b; --accent-soft:#3a2518;
+  --ok:#6fcf97; --ok-soft:#1c3226; --warn:#f2c14e; --warn-soft:#3a2f14;
+  --bad:#f08a80; --bad-soft:#3d1f1c; --info:#8fb8e8; --info-soft:#1c2a3b;
+  --bar:#0b1016; --bar-text:#e7eaee;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+.mono{font-family:var(--f-mono);font-size:.86em}
+
+/* top bar */
+.top{background:var(--bar);color:var(--bar-text)}
+.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.top b{font-family:var(--f-display);font-size:17px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tagline{font-size:13.5px;opacity:.75;padding-left:12px;border-left:1px solid rgba(255,255,255,.25)}
+.top nav a{color:var(--bar-text);opacity:.85;text-decoration:none;font-size:14px}
+.top nav a:hover{opacity:1;text-decoration:underline}
+
+/* intro */
+.intro{padding-top:26px;padding-bottom:6px}
+.kpis{margin:6px 0 0;font-size:16px;color:var(--ink)}
+.kpis b{font-family:var(--f-display)}
+.kpis span{color:var(--muted);margin:0 4px}
+.intro .role{color:var(--accent);font-weight:600;font-size:14px}
+.intro h1{font-size:clamp(26px,3.4vw,38px);max-width:24ch;line-height:1.15}
+.intro p{max-width:65ch;color:var(--muted);margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stats.impact{margin-top:0}
+.stats.impact .big{font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--accent);line-height:1.2}
+.stats.impact .lbl{font-size:13.5px;color:var(--muted);margin-top:4px}
+#impact{padding-bottom:28px}
+.stat strong{display:block;font-family:var(--f-display);font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.note{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--ink);background:var(--accent-soft);border-radius:14px;padding:9px 16px 9px 12px}
+.note-ico{font-size:18px;line-height:1}
+
+section{padding:30px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:24px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+
+/* control panel */
+.app{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.app-bar{background:var(--bar);color:var(--bar-text);padding:12px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.app-bar b{font-family:var(--f-display)}
+.app-bar small{opacity:.75}
+.app-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+.group+.group{margin-top:22px}
+.group-title{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g1{grid-template-columns:minmax(0,1fr)}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.g3 .card .row{margin-top:auto}
+.grid .output.full{grid-column:1/-1;margin-top:0}
+.grid .card{margin:0;display:flex;flex-direction:column}
+.grid.g2 .card .row{margin-top:auto}
+.grid.g1 .card>.row:has(input),.grid.g1 .card>.row:has(select){max-width:560px}
+.flow{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow-step{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.flow-step b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px}
+.flow-arrow{color:var(--muted)}
+.pill.dev{background:var(--paper);color:var(--muted);border:1px dashed var(--line);margin-left:6px;vertical-align:middle}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.app-body>*,.actions>*{min-width:0}
+.actions .card{margin:0;display:flex;flex-direction:column}
+.actions .card .row{margin-top:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+
+.card h3{font-size:16px;display:flex;gap:8px;align-items:center}
+.tag{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:5px;background:var(--info-soft);color:var(--info);font-weight:500}
+.tag.o{background:var(--accent-soft);color:var(--accent)}
+.tag.g{background:var(--ok-soft);color:var(--ok)}
+.desc{color:var(--muted);font-size:13px;margin:6px 0 10px}
+.row{display:flex;gap:8px}
+input,select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);min-width:0;flex:1}
+button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;background:var(--ink);color:var(--paper);white-space:nowrap}
+button:hover{filter:brightness(1.15)}
+button.acc{background:var(--accent);color:#fff}
+button.ghost{background:var(--info-soft);color:var(--info);padding:5px 10px;font-size:12px}
+button.ghost.esc{background:var(--ok-soft);color:var(--ok)}
+.warnbox{background:var(--warn-soft);color:var(--warn);font-size:12.5px;border-radius:7px;padding:6px 10px;margin-bottom:8px}
+
+.report-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.chip b{font-variant-numeric:tabular-nums}
+.chip.a{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.f{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.d{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+th{background:var(--bar);color:var(--bar-text);text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;padding:9px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;background:var(--panel)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.mono{white-space:nowrap}
+tr.late td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px}
+.pill.yes{background:var(--ok-soft);color:var(--ok)}
+.pill.no{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.pill.fu{background:var(--warn-soft);color:var(--warn)}
+.pill.auto{background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+.due-late{color:var(--bad);font-weight:600}
+.pos{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+
+.output{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+.output h4{margin:0 0 8px;font-family:var(--f-display);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.output pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;margin:0;color:var(--ink);line-height:1.5}
+.log{list-style:none;margin:0;padding:0;font-family:var(--f-mono);font-size:12.5px}
+.log li{padding:3px 0}
+.log li::before{content:"✓ ";color:var(--ok)}
+.log li.x::before{content:"✗ ";color:var(--bad)}
+.log li.w::before{content:"! ";color:var(--warn)}
+details.info{margin:-4px 0 10px;font-size:13px}
+details.info summary{cursor:pointer;color:var(--info);font-weight:600;font-size:12.5px;width:max-content}
+details.info dl{margin:6px 0 0;padding:10px 12px;background:var(--info-soft);border-radius:8px;display:grid;grid-template-columns:max-content 1fr;gap:4px 10px}
+details.info dt{font-weight:600}
+details.info dd{margin:0}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-right:8px}
+.mode{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:13px}
+.mode.on{background:var(--ink);color:var(--paper)}
+.mini{width:100%;border-collapse:collapse;font-size:13px;min-width:0;margin:6px 0 10px}
+.mini th{background:var(--paper);color:var(--ink);text-transform:none;letter-spacing:0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.mini td{background:transparent}
+.output.perf{padding:12px;margin-top:0;max-width:620px;width:100%}
+.output.perf .mini{font-size:12.5px;margin:4px 0 6px}
+.output.perf .mini th,.output.perf .mini td{padding:5px 6px}
+.output.perf h4{font-size:13px}
+
+/* timeline */
+.timeline.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:4px solid var(--line)}
+.step.now{border-top-color:var(--accent)}
+.step .yr{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:500}
+.step h3{font-size:16px;margin:4px 0 6px}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.step .stack{margin-top:10px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink)}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.case .stack{font-size:12.5px;color:var(--muted)}
+.case .code-link{margin-top:auto;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.case .code-link:hover{text-decoration:underline}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.case h3{font-size:17px}
+.case dl{margin:0;display:grid;gap:6px}
+.case dt{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.case dd{margin:0;font-size:14px}
+.case .kind{font-size:12px;color:var(--accent);font-weight:600}
+
+/* method */
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.method div{padding:16px;border-left:1px solid var(--line)}
+.method div:first-child{border-left:0}
+.method b{font-family:var(--f-display);display:block;font-size:16px}
+.method span{font-size:13.5px;color:var(--muted)}
+.method i{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:900px){
+  .grid.g3{grid-template-columns:1fr}
+  .actions{grid-template-columns:1fr}
+  .stats,.timeline{grid-template-columns:repeat(2,1fr)}
+  .cases{grid-template-columns:1fr}
+  .method{grid-template-columns:repeat(2,1fr)}
+  .method div:nth-child(3){border-left:0}
+  .method div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:480px){
+  .brand{flex-direction:column;gap:2px}
+  .tagline{padding-left:0;border-left:0;font-size:12.5px}
+  .grid.g2{grid-template-columns:1fr}
+  .timeline.two{grid-template-columns:1fr}
+  .stats,.timeline,.method{grid-template-columns:1fr}
+  .method div{border-left:0;border-top:1px solid var(--line)}
+  .method div:first-child{border-top:0}
+  .row{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>Georgios Tseros</b><span class="tagline">Portfolio · AI agents and Python/SQL scripts for supply chain operations</span></div>
+    <nav aria-label="Sections">
+      <a href="#demo">Live demo</a>
+      <a href="#evolution">Automation journey</a>
+      <a href="#cases">Code samples</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro">
+  <div class="note"><span class="note-ico" aria-hidden="true">👋</span><span>Feel free to click around: everything here runs on made-up data. All companies, suppliers, tickets and orders are invented.</span></div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Live demo: Ops Control Panel</h2>
+        <p>Each button runs one AI agent. Several tasks are fully automated, end to end with no manual step.</p>
+      </div>
+    </div>
+
+    <div class="app">
+      <div class="app-bar"><b>Ops Control Panel</b><small>Demo</small></div>
+      <div class="app-body">
+        <div class="group">
+          <h4 class="group-title">1 · Supplier issues and returns</h4>
+          <div class="grid g2">
+          <div class="card">
+            <h3><span class="tag o">1.1</span> Delivery issue email</h3>
+            <p class="desc">Processes a warehouse issue ticket and informs the supplier, with the right email for the problem category and warehouse location.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Reads the issue ticket the warehouse raised at goods receipt and picks the email by problem category (missing, unannounced, wrong or damaged items) and warehouse location.</dd><dt>Input</dt><dd>Warehouse issue ticket key</dd><dt>Output</dt><dd>Email sent to the supplier and logged on the ticket</dd></dl></details>
+            <div class="row">
+              <input id="in-issue" value="ISS-20431" aria-label="Warehouse issue ticket key">
+              <button class="acc" id="btn-issue" type="button">Send email</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="tag o">1.2</span> Credit note and ticket</h3>
+            <p class="desc">Creates the credit note file and pushes the ticket directly to the accounting team, file attached and linked.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Creates the credit note file and the accounting team's ticket from an issue ticket.</dd><dt>Steps</dt><dd>Read ticket → calculate credit value → build credit note file → create ticket directly in the accounting queue → attach → link</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Ticket for the accounting team with the credit note file attached, linked to the issue</dd></dl></details>
+            <div class="row">
+              <input id="in-cn" value="ISS-20431" aria-label="Issue ticket key for credit note">
+              <button class="acc" id="btn-cn" type="button">Create credit note</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="tag o">1.3</span> Destruction ticket</h3>
+            <p class="desc">Creates the destruction ticket for the responsible team, with the reason and evidence documented.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>For goods that cannot be sold or returned: opens the destruction ticket with all evidence.</dd><dt>Steps</dt><dd>Shows a preview first, then creates the ticket with the destruction reason, copies the evidence (photos, warehouse report), assigns it to the responsible team and links it to the issue</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Destruction ticket with reason and evidence, assigned to the responsible team and linked to the issue</dd></dl></details>
+            <div class="row">
+              <input id="in-des" value="ISS-20457" aria-label="Issue ticket key for destruction">
+              <button class="acc" id="btn-des" type="button">Create ticket</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="tag o">1.4</span> Supplier return request</h3>
+            <p class="desc">Creates the return ticket request for the warehouse, then shares the shipment details with the supplier automatically.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the supplier return in two parts, from the issue ticket to the supplier email.</dd><dt>Steps</dt><dd>Part 1: create the return ticket request for the warehouse (articles, quantities, reason) · Part 2: when the warehouse updates the ticket, read the shipment details (pickup date, carrier, tracking, warehouse location, articles) and email them to the supplier</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Return request ticket for the warehouse and an automatic email to the supplier</dd></dl></details>
+            <div class="row">
+              <input id="in-ret" value="ISS-20462" aria-label="Issue ticket key for supplier return">
+              <button class="acc" id="btn-ret-wh" type="button">Create return ticket for WH</button>
+              <button class="acc" id="btn-ret-sup" type="button">Email supplier</button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h4 class="group-title">2 · Purchase orders</h4>
+          <div class="grid g1">
+          <div class="card">
+            <h3><span class="tag">2.1</span> PO creation workflow</h3>
+            <p class="desc">Places the purchase orders, links and processes the tickets, and marks the supplier confirmation as pending, in one run.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the full PO placement workflow, from the order ticket to the pending supplier confirmation.</dd><dt>Steps</dt><dd>Fill order fields → place the POs → close the order ticket → link it to the confirmation task → update the task: confirmation pending from supplier</dd><dt>Input</dt><dd>Order ticket key</dd><dt>Output</dt><dd>POs placed, tickets linked, confirmation task waiting for the supplier</dd></dl></details>
+            <div class="row">
+              <input id="in-po" value="ORD-61204" aria-label="Order ticket key">
+              <button class="acc" id="btn-po" type="button">Run workflow</button>
+            </div>
+          </div>
+          <div class="card">
+          <div class="report-head">
+            <h3><span class="tag">2.2</span> Purchase order status report</h3>
+            <div class="row" style="flex:0 1 330px">
+              <select id="sel-user" aria-label="Choose a user">
+                <option value="anna">Anna Keller (akeller)</option>
+                <option value="marco">Marco Silva (msilva)</option>
+              </select>
+              <button class="acc" id="btn-run" type="button">Run report</button>
+            </div>
+          </div>
+          <p class="desc" style="margin-top:0">PO status per user: closes confirmed tickets, alerts the user when action is needed and reminds suppliers before the delivery window.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Scans a buyer's open confirmation tickets and looks up every PO's status and delivery window.</dd><dt>Steps</dt><dd>All POs confirmed → ticket closes automatically · POs waiting for confirmation from us → the user is alerted · POs waiting for the supplier close to the delivery window → reminders are sent: the 1st to the supplier only, the 2nd as an escalation with the buyer and ops team in copy</dd><dt>Input</dt><dd>User</dd><dt>Output</dt><dd>Status table with action and supplier follow-up flags, auto-closed tickets, user alert and supplier reminders</dd></dl></details>
+          <div class="chips" id="chips"></div>
+          <div class="tbl" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ticket</th><th>Supplier</th><th>Delivery window</th><th>PO status</th><th>POs</th><th>Action needed</th><th>Supplier follow-up needed</th><th>Reminders</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div class="output" id="out" aria-live="polite" hidden>
+            <h4><span id="out-title">Output</span></h4>
+            <div id="out-body"></div>
+          </div>
+        </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h4 class="group-title">3 · Offers and product data</h4>
+          <div class="grid g3">
+          <div class="card">
+          <h3><span class="tag g">3.1</span> Offer file analyser</h3>
+          <p class="desc">Checks a supplier offer file before upload. Runs on a sample offer with EAN, Brand, Model, Colour, Size, Qty, WSP, RRP.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Checks a supplier offer file before it is uploaded.</dd><dt>Steps</dt><dd>Mandatory fields, EAN length and checksum, duplicate EANs, prices (WSP above RRP, zero, decimal comma), zero quantities</dd><dt>Input</dt><dd>Offer file (Excel or CSV in the live tool) and an optional buyer comment</dd><dt>Output</dt><dd>Summary and issues by row: blocking, auto-fixed and warnings</dd></dl></details>
+          <label for="in-comment" class="desc" style="display:block;margin:8px 0 4px">Buyer comment (optional)</label>
+          <input id="in-comment" value="exclude zero-qty rows" style="width:100%;margin-bottom:10px;flex:none">
+          <div class="row" style="flex-wrap:wrap">
+            <button class="acc" id="btn-sample" type="button">Analyse sample offer</button>
+          </div>
+          
+        </div>
+          <div class="card">
+          <h3><span class="tag g">3.2</span> Article master data</h3>
+          <p class="desc">Matches, fixes and checks article master data. Missing data is listed, never guessed.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Works on the article master data template in three modes.</dd><dt>Steps</dt><dd>Mode 1 matches the offer information to the template by EAN · Mode 2 fixes the formatting errors from a system rejection · Mode 3 explains what is missing and why</dd><dt>Input</dt><dd>Template file plus supplier offer file or system error file</dd><dt>Output</dt><dd>Analysis, plus a filled or corrected file in modes 1 and 2</dd></dl></details>
+          <div class="row" style="flex-wrap:wrap">
+            <div class="modes" role="group" aria-label="Mode"><button type="button" class="mode" data-m="1">Mode 1 · Match information</button><button type="button" class="mode" data-m="2">Mode 2 · Fix error formatting</button><button type="button" class="mode on" data-m="3">Mode 3 · What is missing</button></div>
+            <button class="acc" id="btn-amd" type="button">Run on sample</button>
+          </div>
+        </div>
+          <div class="card">
+            <h3><span class="tag g">3.3</span> Missing product data email</h3>
+            <p class="desc">Drafts the supplier email for missing mandatory article data, depending on the article type and data category.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Finds the supplier contact on the linked offer ticket and picks the email by article type (e.g. apparel, footwear, home textiles) and missing data category (material, origin, care, sizing).</dd><dt>Input</dt><dd>Data request ticket key</dd><dt>Output</dt><dd>Formatted email draft, buyer and ops team in copy</dd></dl></details>
+            <div class="row">
+              <input id="in-data" value="DAT-8812" aria-label="Data enrichment ticket key">
+              <button class="acc" id="btn-data" type="button">Draft email</button>
+            </div>
+          </div>
+          <div id="offer-out" class="output full" aria-live="polite" hidden></div>
+          <div id="amd-out" class="output full" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h4 class="group-title">4 · Team</h4>
+          <div class="grid g1">
+          <div class="card">
+            <h3><span class="tag">4</span> Team performance dashboard</h3>
+            <p class="desc">Workload, processing time and SLA per person, today or this week, so work can be rebalanced and the SLA kept on track.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Steps</dt><dd>Reads the ticket history, counts each ticket once, and measures processing time and SLA against the team target</dd><dt>Input</dt><dd>Period: today or this week</dd><dt>Output</dt><dd>Compact table per person: tickets closed (first-time closures), average processing time and share within SLA, plus team totals and the offer backlog</dd></dl></details>
+            <div class="row">
+              <select id="sel-period" aria-label="Period"><option value="day">Today</option><option value="week">This week</option></select>
+              <button class="acc" id="btn-perf" type="button">Run report</button>
+            </div>
+          </div>
+          <div id="perf-out" class="output perf" hidden></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Process automation journey: scripts to AI</h2></div></div>
+    <div class="timeline two">
+      <div class="step"><div class="yr">2022–2023</div><h3>Scripts and data pipelines</h3><p>Supplier emails, ticket sync, inbound forecast vs capacity, daily delay report.</p><div class="stack">Python · SQL · Google Apps Script · Jira API</div></div>
+      <div class="step now"><div class="yr">Today</div><h3>AI agents and a control panel for the team</h3><p>Agents built on existing standardised processes, run from one panel by the team.</p><div class="stack">Claude Code · MCP (Jira, Google Workspace, Databricks) · internal agent platform</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Code samples</h2><p class="desc" style="margin:4px 0 0">Rebuilt from scripts I wrote at work, with invented data. Each README says what was original and what is new.</p></div></div>
+    <div class="cases">
+      <article class="case"><div class="kind">Supplier communication</div><h3>Supplier email pipeline</h3><p class="desc" style="margin:0">Tickets → clean order sheet → the right HTML email per incoterm, order type and warehouse, with a history log.</p><div class="stack">Python · Apps Script · ticket API</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/supplier-email-pipeline" target="_blank" rel="noopener">View sample on GitHub →</a></article>
+      <article class="case"><div class="kind">Planning</div><h3>Inbound forecast vs capacity</h3><p class="desc" style="margin:0">SQL with window functions picks the latest planned purchases → daily inbound per warehouse vs capacity, with big items tracked separately.</p><div class="stack">SQL (window functions) · Python · pandas</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/inbound-forecast-capacity" target="_blank" rel="noopener">View sample on GitHub →</a></article>
+      <article class="case"><div class="kind">Monitoring</div><h3>Daily delivery-delay alert</h3><p class="desc" style="margin:0">A SQL query finds late deliveries every morning → one team report, supplier reminders, no one chased twice.</p><div class="stack">SQL · Python · HTML email</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/delivery-delay-alert" target="_blank" rel="noopener">View sample on GitHub →</a></article>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Georgios Tseros · <a href="mailto:georgios.tseros@gmail.com">georgios.tseros@gmail.com</a> · <span style="color:var(--muted)">Anonymous visit count, no cookies</span></span>
+    <a href="https://www.linkedin.com/in/georgios-tseros-96a40617b">LinkedIn profile</a>
+  </div>
+</footer>
+
+<script>
+const DATA = {
+  anna: [
+    {t:"REC-4817", s:"Fjordline Outdoor", seg:"Men, Unisex", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 confirmed · 1 waiting for us", pos:["PO7731024","PO7731025"], act:true, fu:false, late:false},
+    {t:"REC-4799", s:"Arcadia Kids", seg:"Kids", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 waiting for us", pos:["PO7730988"], act:true, fu:false, late:false},
+    {t:"REC-4762", s:"Kestrel Sport", seg:"Boys, Kids", due:"2026-11-13", win:"2026-12-07 → 2026-12-25", st:"12 waiting for supplier", pos:["PO7729601","PO7729602","PO7729603","+9 more"], act:false, fu:true, late:true},
+    {t:"REC-4521", s:"Moreno Denim", seg:"Men", due:"2026-10-21", win:"2027-05-03 → 2027-05-21", st:"2 waiting for supplier", pos:["PO7701330","PO7701331"], act:false, fu:false, late:true},
+    {t:"REC-4688", s:"Lumen Home", seg:"Home", due:"2026-12-07", win:"2027-02-01 → 2027-02-19", st:"1 waiting for supplier", pos:["PO7720410"], act:false, fu:false, late:false},
+    {t:"REC-4610", s:"Velta Shoes", seg:"Women", due:"2027-07-26", win:"2027-09-20 → 2027-10-08", st:"4 waiting for supplier", pos:["PO7712201","PO7712202","PO7712203","PO7712204"], act:false, fu:false, late:false}
+  ],
+  marco: [
+    {t:"REC-4840", s:"Birchwood & Co", seg:"Women", due:"2026-11-15", win:"2026-12-01 → 2026-12-19", st:"3 waiting for supplier", pos:["PO7733110","PO7733111","PO7733112"], act:false, fu:true, late:true},
+    {t:"REC-4831", s:"Corsa Bags", seg:"Accessories", due:"2026-11-18", win:"2026-12-14 → 2027-01-08", st:"All confirmed · ticket closed automatically", pos:["PO7732901","PO7732902"], act:false, fu:false, late:false},
+    {t:"REC-4702", s:"Northpeak Knitwear", seg:"Men, Women", due:"2027-01-12", win:"2027-03-01 → 2027-03-19", st:"1 waiting for supplier", pos:["PO7724005"], act:false, fu:false, late:false}
+  ]
+};
+const NAMES = {anna:"Anna Keller", marco:"Marco Silva"};
+const $ = id => document.getElementById(id);
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function showText(title, text){
+  $("out").hidden=false;
+  $("out-title").textContent = "Sample email · " + title;
+  $("out-body").innerHTML = "<pre>"+esc(text)+"</pre>";
+  if(window.__ready) $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showLog(title, lines, text){
+  $("out").hidden=false;
+  $("out-title").textContent = title;
+  $("out-body").innerHTML = '<ul class="log">'+lines.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul>";
+  if(window.__ready) $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function render(user){
+  const rows = DATA[user];
+  const act = rows.filter(r=>r.act).length, fu = rows.filter(r=>r.fu).length;
+  $("chips").innerHTML =
+    '<span class="chip">Tickets <b>'+rows.length+'</b></span>'+
+    '<span class="chip a">Action needed <b>'+act+'</b></span>'+
+    '<span class="chip f">Supplier follow-up needed <b>'+fu+'</b></span>';
+  $("tbody").innerHTML = rows.map((r,i)=>
+    '<tr>'+
+    '<td class="mono">'+esc(r.t)+'</td>'+
+    '<td><b>'+esc(r.s)+'</b><br><span style="color:var(--muted);font-size:12px">'+esc(r.seg)+'</span></td>'+
+    '<td class="num">'+esc(r.win)+'</td>'+
+    '<td>'+esc(r.st)+'</td>'+
+    '<td class="pos">'+r.pos.map(esc).join(", ")+'</td>'+
+    '<td>'+(r.act?'<span class="pill yes">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
+    '<td>'+(r.fu?'<span class="pill fu">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
+    '<td>'+(/supplier/.test(r.st)?'<span style="display:flex;gap:4px"><button class="ghost" type="button" data-i="'+i+'" data-n="1">1st</button><button class="ghost esc" type="button" data-i="'+i+'" data-n="2">2nd</button></span>':'—')+'</td>'+
+    '</tr>').join("");
+  if(window.__ready) showText("PO status summary for "+NAMES[user],
+`To: ${NAMES[user]}
+Subject: PO status ${new Date().toISOString().slice(0,10)} · ${rows.length} tickets, ${act} need action
+
+Action needed today (${act}):
+${rows.filter(r=>r.act).map(r=>"• "+r.t+" "+r.s+": "+r.st).join("\n")||"• none"}
+
+Closed automatically (${rows.filter(r=>/closed automatically/.test(r.st)).length}):
+${rows.filter(r=>/closed automatically/.test(r.st)).map(r=>"• "+r.t+" "+r.s+": all POs confirmed").join("\n")||"• none"}
+
+Supplier follow-up needed (${fu}):
+${rows.filter(r=>r.fu).map(r=>"• "+r.t+" "+r.s+": "+r.st).join("\n")||"• none"}
+
+Reminders are sent automatically to suppliers close to their delivery window.`);
+  $("tbody").querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>{
+    const r = rows[+b.dataset.i]; const second = b.dataset.n==="2";
+    const mail = "orders@"+r.s.toLowerCase().replace(/[^a-z]/g,"")+".example";
+    if(second){ showText("2nd reminder (escalation) · "+r.t,
+`To: ${mail}
+Cc: buyer, supply-ops team
+Subject: Second reminder: reconfirmation overdue for ${r.s} (${r.t})
+
+Dear ${r.s} team,
+
+We have not yet received your reconfirmation for these purchase orders, despite our first reminder:
+${r.pos.map(p=>"  - "+p).join("\n")}
+
+Planned delivery window: ${r.win}.
+Without confirmation within 2 working days we cannot reserve warehouse capacity for this delivery.
+
+Kind regards,
+Supply Operations · Halden Retail`); return; }
+    showText("1st reminder · "+r.t,
+`To: ${mail}
+Subject: Reminder: please reconfirm POs for ${r.s} (${r.t})
+
+Dear ${r.s} team,
+
+We are still waiting for your reconfirmation of the following purchase orders:
+${r.pos.map(p=>"  - "+p).join("\n")}
+
+Planned delivery window: ${r.win}
+
+Please confirm quantities and delivery dates by reply, or let us know about any blockers so we can plan warehouse capacity.
+
+Kind regards,
+Supply Operations · Halden Retail`);
+  }));
+}
+
+$("btn-run").addEventListener("click",()=>render($("sel-user").value));
+$("btn-issue").addEventListener("click",()=>{
+  const k = $("in-issue").value.trim()||"ISS-20431";
+  showText("sent to supplier · from warehouse ticket "+k,
+`Request from: North Hub warehouse, goods receipt team (ticket ${k}, reported 13.11.2026)
+Category: unannounced items + damaged packaging · Location: North Hub → email template chosen
+-----------------------------------------------------------------------
+To: logistics@fjordlineoutdoor.example
+Subject: Delivery issue on your shipment, ticket ${k}
+
+Dear Fjordline Outdoor team,
+
+During goods receipt in our North Hub warehouse we found the following issues:
+  - 24 × article FJ-PARKA-02 (size M): delivered, not on the shipping notice
+  - 6 × article FJ-VEST-11 (size L): damaged packaging
+
+Please let us know by Friday whether you prefer a return or a credit note for these items.
+
+Kind regards,
+Supply Operations · Halden Retail
+
+[Sent to the supplier and logged on ${k} · skill 1.1]`);
+});
+$("btn-cn").addEventListener("click",()=>{
+  const k = $("in-cn").value.trim()||"ISS-20431";
+  const cn = "CRN-"+(5000+Math.floor(Math.random()*900));
+  const note = "CN-2026-"+(400+Math.floor(Math.random()*90));
+  showLog("Credit note and ticket created · "+note+" · "+cn,[
+    "Read "+k+": supplier Fjordline Outdoor, 30 affected items",
+    "Calculated credit value from PO prices: €1,914.00",
+    "Built credit note file "+note+".xlsx: 2 lines, €1,914.00",
+    "Created ticket "+cn+" directly in the accounting team's queue with supplier, amount, reason and credit note number",
+    "Attached the credit note file and linked "+cn+" to "+k
+  ]);
+});
+$("btn-data").addEventListener("click",()=>{
+  const k = $("in-data").value.trim()||"DAT-8812";
+  showText("Missing data request · "+k,
+`Article type: home textiles · Missing categories: material, origin, care → email template chosen
+-----------------------------------------------------------------------
+To: product.data@lumenhome.example
+Subject: Missing product data for your next delivery (${k})
+
+Dear Lumen Home team,
+
+To publish your articles on time, we still need these mandatory fields:
+  - Material composition: 14 articles
+  - Country of origin: 14 articles
+  - Care instructions: 9 articles
+
+The full list is attached. Could you send the completed file by Wednesday?
+
+Kind regards,
+Supply Operations · Halden Retail
+
+[Contact found via linked offer ticket OFR-3307 · skill 3.3]`);
+});
+
+let lastReturn=null;
+$("btn-ret-wh").addEventListener("click",()=>{
+  const k=$("in-ret").value.trim()||"ISS-20462";
+  lastReturn="RTN-"+(6000+Math.floor(Math.random()*900));
+  showLog("Return ticket created for the warehouse · "+lastReturn,[
+    "Read "+k+": Moreno Denim, 2 articles, 46 items, wrong fit, return agreed",
+    "Created "+lastReturn+" for the South Hub returns team: articles, quantities and reason",
+    "Linked "+lastReturn+" to "+k,
+    "Next: when the warehouse adds the shipment details, use \"Email supplier\""]);
+});
+$("btn-ret-sup").addEventListener("click",()=>{
+  const r=lastReturn||"RTN-6209";
+  showText("return shipment details to supplier · "+r,
+`Read ${r} (updated by South Hub): pickup 24.11.2026, carrier Nordline Freight, 2 pallets
+-----------------------------------------------------------------------
+To: returns@morenodenim.example
+Subject: Return shipment ${r} for your order, pickup 24.11.2026
+
+Dear Moreno Denim team,
+
+Your return is ready for pickup at our South Hub warehouse:
+  - MD-JEAN-31 (size 32): 28 items
+  - MD-JEAN-34 (size 30): 18 items
+
+Pickup date: 24.11.2026 · Carrier: Nordline Freight · 2 pallets
+Tracking: NF-58201477
+Address: Logistics Avenue 88, 80939 Southgate, gate 4
+
+Kind regards,
+Supply Operations · Halden Retail`);
+});
+$("btn-des").addEventListener("click",()=>{
+  const k=$("in-des").value.trim()||"ISS-20457";
+  const d="DES-"+(3000+Math.floor(Math.random()*900));
+  showLog("Destruction ticket created · "+d,[
+    "Preview shown and confirmed by user",
+    "Read "+k+": Arcadia Kids, 18 items, mould damage, no return agreed",
+    "Created "+d+" with supplier, quantities and reason",
+    "Copied 4 photos and the warehouse report from "+k,
+    "Assigned "+d+" to the responsible team: warehouse quality, North Hub",
+    "Linked "+d+" to "+k]);
+});
+$("btn-po").addEventListener("click",()=>{
+  const k=$("in-po").value.trim()||"ORD-61204";
+  const cf="OCF-"+(7000+Math.floor(Math.random()*900));
+  showLog("PO creation workflow · "+k,[
+    "Filled order fields: supplier Moreno Denim, 2 POs, inbound week 2027-W18, warehouse South Hub",
+    "Placed 2 purchase orders: PO7741502, PO7741503",
+    "Order ticket "+k+" updated with the PO numbers and closed",
+    "Linked "+k+" to confirmation task "+cf,
+    "Updated "+cf+": PO numbers posted, status set to \"Confirmation pending from supplier\""]);
+});
+const PERF_DAY=[
+ ["Nina Hoffmann",[12,9,6,11,11,6,0,4]],["Laura Weiss",[9,12,12,11,9,2,0,2]],["Sofia Marin",[10,7,7,9,12,0,0,0]],
+ ["Anna Keller",[9,8,7,5,9,3,0,1]],["Paul Richter",[9,5,5,9,7,2,0,3]],["Elena Rossi",[10,8,8,2,10,0,0,0]],
+ ["Jonas Berg",[8,9,11,1,8,0,0,1]],["Marco Silva",[6,4,4,6,6,5,0,6]],["Carla Ortiz",[5,10,9,9,3,0,0,0]],
+ ["Tom Weber",[4,7,6,9,4,3,0,3]],["Mia Novak",[7,7,6,5,7,2,0,1]],["Luca Conti",[6,5,5,8,6,0,0,1]]];
+const PERF_MIN=[7.5,8.2,6.9,9.4,8.8,7.1,10.3,12.6,8.0,11.2,9.7,10.8]; // avg minutes per ticket, same order as PERF_DAY
+const PERF_SLA=[98,97,99,95,96,98,92,89,97,93,94,91]; // % closed within SLA, same order
+const PERF_DAY_T=PERF_DAY.map(([n,v],i)=>[n,v,PERF_MIN[i],PERF_SLA[i]]);
+const PERF_WEEK_T=PERF_DAY.map(([n,v],i)=>[n,v.map((x,j)=>x?Math.round(x*(4.2+((i*7+j*3)%9)/10)):(j===6&&i%4===0?2:0)),+(PERF_MIN[i]+((i*5)%7-3)/10).toFixed(1),Math.min(100,PERF_SLA[i]+((i*3)%5-2))]);
+const PERF_WEEK=PERF_DAY.map(([n,v],i)=>[n,v.map((x,j)=>x?Math.round(x*(4.2+((i*7+j*3)%9)/10)):(j===6&&i%4===0?2:0))]);
+$("btn-perf").addEventListener("click",()=>{
+  const wk=$("sel-period").value==="week";
+  const data=(wk?PERF_WEEK_T:PERF_DAY_T).map(([n,v,m,sl])=>[n,v.reduce((a,b)=>a+b,0),m,sl,v[0]]).sort((a,b)=>a[0].localeCompare(b[0]));
+  const offers=data.reduce((a,r)=>a+r[4],0);
+  const all=data.reduce((a,r)=>a+r[1],0);
+  const avg=(data.reduce((a,r)=>a+r[1]*r[2],0)/all).toFixed(1);
+  const sla=Math.round(data.reduce((a,r)=>a+r[1]*r[3],0)/all); const below=data.filter(r=>r[3]<95).length;
+  const sc=v=>'<span style="color:'+(v<95?"var(--warn)":"var(--ok)")+';font-weight:600">'+v+'%</span>';
+  const out=$("perf-out"); out.hidden=false;
+  out.innerHTML='<h4>'+(wk?"This week":"Today")+' · '+all+' tickets · '+sla+'% within SLA</h4>'+
+    '<table class="mini"><thead><tr><th>Person</th><th class="num">Offer tickets</th><th class="num">All tickets</th><th class="num">Avg time</th><th class="num">SLA</th></tr></thead><tbody>'+
+    data.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[4]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2].toFixed(1)+' min</td><td class="num">'+sc(r[3])+'</td></tr>').join("")+
+    '<tr><td><b>Team</b></td><td class="num"><b>'+offers+'</b></td><td class="num"><b>'+all+'</b></td><td class="num"><b>'+avg+' min</b></td><td class="num"><b>'+sla+'%</b></td></tr></tbody></table>'+
+    '<p class="desc" style="margin:0;font-size:12px">Backlog tickets: <b>'+(wk?11:5)+'</b></p>';
+});
+
+const SAMPLE=`EAN,Brand,Model,Colour,Size,Qty,WSP,RRP
+4006381333931,Fjordline Outdoor,FJ-PARKA-02,Navy,M,24,"79,90",199.00
+4006381333931,Fjordline Outdoor,FJ-PARKA-02,Navy,L,18,79.90,199.00
+4006381333948,Fjordline Outdoor,FJ-PARKA-02,,XL,12,79.90,199.00
+4006381333955,Fjordline Outdoor,FJ-VEST-11,Olive,S,0,49.00,119.00
+4006381333962,Fjordline Outdoor,FJ-VEST-11,Olive,M,30,,119.00
+400638133397,Fjordline Outdoor,FJ-VEST-11,Olive,L,22,49.00,119.00
+5901234123457,Fjordline Outdoor,FJ-CAP-03,Black,One size,60,34.90,29.90`;
+
+function parseCSV(text){
+  const lines=text.replace(/\r/g,"").split("\n").filter(l=>l.trim());
+  if(!lines.length) return {head:[],rows:[]};
+  const sep=(lines[0].split(";").length>lines[0].split(",").length)?";":",";
+  const split=l=>{const out=[];let cur="",q=false;for(const ch of l){if(ch==='"'){q=!q;continue;}if(ch===sep&&!q){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out.map(s=>s.trim());};
+  const head=split(lines[0]).map(h=>h.toLowerCase());
+  return {head,rows:lines.slice(1).map(split)};
+}
+function eanValid(e){
+  if(!/^\d{13}$/.test(e)) return false;
+  let s=0;for(let i=0;i<12;i++) s+=(+e[i])*(i%2?3:1);
+  return (10-(s%10))%10===+e[12];
+}
+function analyseOffer(text,name){
+  const {head,rows}=parseCSV(text);
+  const alias={wsp:["wsp","price","wholesale price"],rrp:["rrp","uvp","retail price"]};
+  const need=["ean","brand","model","colour","size","qty","wsp","rrp"];
+  const idx={};need.forEach(n=>{idx[n]=(alias[n]||[n]).map(a=>head.indexOf(a)).find(i=>i>=0); if(idx[n]===undefined) idx[n]=-1;});
+  const missingCols=need.filter(n=>idx[n]<0&&n!=="rrp");
+  const excludeZero=/zero/i.test(($("in-comment")||{}).value||"");
+  const issues=[];const seen={};const blockRows=new Set();let comma=0,zero=0;
+  const num=v=>parseFloat(String(v).replace(",","."));
+  rows.forEach((r,i)=>{
+    const line=i+2, g=n=>idx[n]>=0?(r[idx[n]]||""):"";
+    const add=(k,m)=>{issues.push([k,"Row "+line+": "+m]); if(k==="x") blockRows.add(line);};
+    need.forEach(n=>{ if(idx[n]>=0 && !g(n)) add("x",(n==="wsp"?"wholesale price":n)+" missing"); });
+    const e=g("ean");
+    if(e){ if(!eanValid(e)) add("x","EAN "+e+" is invalid (length or checksum)");
+           if(seen[e]) add("x","EAN "+e+" duplicates row "+seen[e]); else seen[e]=line; }
+    const w=g("wsp"), p=g("rrp");
+    if(w && w.includes(",")){comma++;add("w","price "+w+" uses a decimal comma, converted to "+w.replace(",","."));}
+    if(w && num(w)===0) add("x","wholesale price is 0");
+    if(w && p && num(w)>num(p)) add("x","wholesale price "+num(w).toFixed(2)+" is above retail price "+num(p).toFixed(2));
+    if(g("qty")==="0"){zero++; add("w","quantity 0"+(excludeZero?", excluded as the buyer asked":", check with buyer")); if(excludeZero) blockRows.add(line);}
+  });
+  const blocking=issues.filter(x=>x[0]==="x").length;
+  const ok=rows.length-blockRows.size;
+  let html='<div class="chips" style="margin-bottom:8px"><span class="chip">Rows <b>'+rows.length+'</b></span><span class="chip a">Ready <b>'+ok+'</b></span><span class="chip d">Blocking issues <b>'+blocking+'</b></span><span class="chip f">Auto-fixed or warnings <b>'+(comma+zero)+'</b></span></div>';
+  if(missingCols.length) html+='<p class="desc" style="color:var(--bad)">Missing columns: '+missingCols.join(", ")+'</p>';
+  html+='<ul class="log">'+(issues.length?issues.map(x=>'<li class="'+x[0]+'">'+esc(x[1])+'</li>').join(""):'<li>No issues found</li>')+'</ul>';
+  $("offer-out").hidden=false; $("offer-out").innerHTML=html; $("offer-out").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("btn-sample").addEventListener("click",()=>analyseOffer(SAMPLE,"sample offer"));
+let amdMode="3";
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("on"));b.classList.add("on");amdMode=b.dataset.m;}));
+$("btn-amd").addEventListener("click",()=>{
+  let html="";
+  if(amdMode==="1"){
+    html='<ul class="log"><li>Matched 6 offer rows to the template by EAN</li><li>Filled 40 of 48 mandatory fields from the offer (brand, colour, size, EAN, prices, season)</li><li class="w">8 fields left empty and listed: material and country of origin are not in the offer</li><li>Filled template ready to download in the live tool</li></ul>';
+  } else if(amdMode==="2"){
+    html='<ul class="log"><li>Read 5 errors from the system rejection file</li><li>Fixed 3 formatting errors: size "36,5" → "36.5", colour code "nvy" → "NVY", season code "fw26" → "FW26"</li><li class="w">2 are not formatting errors and need the supplier: country of origin for VS-BOOT-08 and VS-SNK-13</li><li>Corrected template ready to re-submit in the live tool</li></ul>';
+  } else {
+    const arts=[["VS-PUMP-01","Leather","PT",""],["VS-PUMP-02","Leather","PT","Heel height"],["VS-BOOT-07","","IT",""],["VS-BOOT-08","Suede","","Shaft height"],["VS-SNK-12","Textile","VN",""],["VS-SNK-13","","",""]];
+    const cell=v=>v?'<td>'+v+'</td>':'<td><span class="pill fu">Missing</span></td>';
+    html='<table class="mini"><thead><tr><th>Article</th><th>Upper material</th><th>Country of origin</th><th>Other missing</th></tr></thead><tbody>'+
+      arts.map(a=>'<tr><td class="mono">'+a[0]+'</td>'+cell(a[1])+cell(a[2])+'<td>'+(a[3]||"—")+'</td></tr>').join("")+'</tbody></table>'+
+      '<ul class="log"><li>2 of 6 articles complete</li><li class="w">Upper material missing for 2 articles: mandatory for footwear, not guessed</li><li class="w">Country of origin missing for 2 articles: mandatory for customs</li><li class="w">Category fields missing for 2 articles (heel height, shaft height)</li><li>Supplier request drafted listing the 4 incomplete articles</li></ul>';
+  }
+  $("amd-out").hidden=false; $("amd-out").innerHTML=html; $("amd-out").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+render("anna");
+window.__ready=true;
+</script>
+<script data-goatcounter="https://georgiostseros.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

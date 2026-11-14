@@ -1,0 +1,5 @@
+Brand,Order_ID,POs,Supplier_no,Supplier_email,Buyer,Items,Order_type,Incoterm,Buyer_email,Delivery_date,Warehouse,Week
+Fjordline Outdoor,ORD-48213,"4501123, 4501124",K-20417,"ingrid.moe@fjordline.example, orders@fjordline.example",L. Brandt,1840,Standard,DAP,l.brandt@halden-retail.example,2026-11-26,NTH,CW48
+Arcadia Kids,ORD-48220,4501130,K-30988,"logistics@arcadia-kids.example, sales@arcadia-kids.example",S. Okafor,620,Order confirmation,DAP,s.okafor@halden-retail.example,2026-12-01,EST,CW49
+Moreno Denim,ORD-48231,"4501141, 4501142, 4501143",K-11502,p.ruiz@moreno-denim.example,M. Rossi,3200,Standard,FCA,m.rossi@halden-retail.example,2026-12-03,STH,CW49
+Kestrel Home,ORD-48240,4501150,K-40711,orders@kestrel-home.example,NO_BUYER,410,Standard,DAP,,2026-11-27,EST,CW48

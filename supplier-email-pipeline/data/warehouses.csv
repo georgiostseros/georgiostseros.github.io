@@ -1,0 +1,4 @@
+Code,Name,Address,Booking
+NTH,North Hub,"Harbour Road 12, 20457 Northport","Book a delivery slot at least 48 hours ahead in the carrier portal, quoting the order ID."
+EST,East Hub,"Industrial Park 4, 03046 Eastfield","Book a slot by email to slots-east@halden-retail.example, at least 2 working days ahead."
+STH,South Hub,"Logistics Avenue 88, 80939 Southgate","Book a slot in the carrier portal; deliveries Monday to Friday, 06:00 to 14:00."
