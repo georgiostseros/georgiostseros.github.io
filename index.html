@@ -155,6 +155,10 @@ tr.late td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .pill.auto{background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
 .due-late{color:var(--bad);font-weight:600}
 .pos{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.po-tbl table{min-width:980px}
+.po-tbl td:nth-child(4){min-width:120px}
+.po-tbl td:nth-child(2){min-width:120px}
+.po-tbl th{white-space:normal}
 
 .output{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--panel)}
 .output h4{margin:0 0 8px;font-family:var(--f-display);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
@@ -239,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Georgios Tseros</b><span class="tagline">Portfolio · AI agents and Python/SQL scripts for supply chain operations</span></div>
+    <div class="brand"><b>Georgios Tseros</b><span class="tagline">Portfolio · Samples of my AI agents and Python/SQL scripts for supply chain operations</span></div>
     <nav aria-label="Sections">
       <a href="#demo">Live demo</a>
       <a href="#evolution">Automation journey</a>
@@ -258,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="sec-head">
       <div>
         <h2>Live demo: Ops Control Panel</h2>
-        <p>Each button runs one AI agent. Several tasks are fully automated, end to end with no manual step.</p>
+        <p>Each button runs an AI agent or an automated workflow. Some, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.</p>
       </div>
     </div>
 
@@ -266,55 +270,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="app-bar"><b>Ops Control Panel</b><small>Demo</small></div>
       <div class="app-body">
         <div class="group">
-          <h4 class="group-title">1 · Supplier issues and returns</h4>
-          <div class="grid g2">
+          <h4 class="group-title">1 · Offers and product data</h4>
+          <div class="grid g3">
           <div class="card">
-            <h3><span class="tag o">1.1</span> Delivery issue email</h3>
-            <p class="desc">Processes a warehouse issue ticket and informs the supplier, with the right email for the problem category and warehouse location.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Reads the issue ticket the warehouse raised at goods receipt and picks the email by problem category (missing, unannounced, wrong or damaged items) and warehouse location.</dd><dt>Input</dt><dd>Warehouse issue ticket key</dd><dt>Output</dt><dd>Email sent to the supplier and logged on the ticket</dd></dl></details>
-            <div class="row">
-              <input id="in-issue" value="ISS-20431" aria-label="Warehouse issue ticket key">
-              <button class="acc" id="btn-issue" type="button">Send email</button>
-            </div>
+          <h3><span class="tag g">1.1</span> Offer file analyser</h3>
+          <p class="desc">Checks a supplier offer file before upload. Runs on a sample offer with EAN, Brand, Model, Colour, Size, Qty, WSP, RRP.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Checks a supplier offer file before it is uploaded.</dd><dt>Steps</dt><dd>Mandatory fields, EAN length and checksum, duplicate EANs, prices (WSP above RRP, zero, decimal comma), zero quantities</dd><dt>Input</dt><dd>Offer file (Excel or CSV in the live tool) and an optional buyer comment</dd><dt>Output</dt><dd>Summary and issues by row: blocking, auto-fixed and warnings</dd></dl></details>
+          <label for="in-comment" class="desc" style="display:block;margin:8px 0 4px">Buyer comment (optional)</label>
+          <input id="in-comment" value="exclude zero-qty rows" style="width:100%;margin-bottom:10px;flex:none">
+          <div class="row" style="flex-wrap:wrap">
+            <button class="acc" id="btn-sample" type="button">Analyse sample offer</button>
           </div>
+          
+        </div>
           <div class="card">
-            <h3><span class="tag o">1.2</span> Credit note and ticket</h3>
-            <p class="desc">Creates the credit note file and pushes the ticket directly to the accounting team, file attached and linked.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Creates the credit note file and the accounting team's ticket from an issue ticket.</dd><dt>Steps</dt><dd>Read ticket → calculate credit value → build credit note file → create ticket directly in the accounting queue → attach → link</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Ticket for the accounting team with the credit note file attached, linked to the issue</dd></dl></details>
-            <div class="row">
-              <input id="in-cn" value="ISS-20431" aria-label="Issue ticket key for credit note">
-              <button class="acc" id="btn-cn" type="button">Create credit note</button>
-            </div>
-          </div>
-          <div class="card">
-            <h3><span class="tag o">1.3</span> Destruction ticket</h3>
-            <p class="desc">Creates the destruction ticket for the responsible team, with the reason and evidence documented.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>For goods that cannot be sold or returned: opens the destruction ticket with all evidence.</dd><dt>Steps</dt><dd>Shows a preview first, then creates the ticket with the destruction reason, copies the evidence (photos, warehouse report), assigns it to the responsible team and links it to the issue</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Destruction ticket with reason and evidence, assigned to the responsible team and linked to the issue</dd></dl></details>
-            <div class="row">
-              <input id="in-des" value="ISS-20457" aria-label="Issue ticket key for destruction">
-              <button class="acc" id="btn-des" type="button">Create ticket</button>
-            </div>
-          </div>
-          <div class="card">
-            <h3><span class="tag o">1.4</span> Supplier return request</h3>
-            <p class="desc">Creates the return ticket request for the warehouse, then shares the shipment details with the supplier automatically.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the supplier return in two parts, from the issue ticket to the supplier email.</dd><dt>Steps</dt><dd>Part 1: create the return ticket request for the warehouse (articles, quantities, reason) · Part 2: when the warehouse updates the ticket, read the shipment details (pickup date, carrier, tracking, warehouse location, articles) and email them to the supplier</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Return request ticket for the warehouse and an automatic email to the supplier</dd></dl></details>
-            <div class="row">
-              <input id="in-ret" value="ISS-20462" aria-label="Issue ticket key for supplier return">
-              <button class="acc" id="btn-ret-wh" type="button">Create return ticket for WH</button>
-              <button class="acc" id="btn-ret-sup" type="button">Email supplier</button>
-            </div>
-          </div>
+          <h3><span class="tag g">1.2</span> Article master data</h3>
+          <p class="desc">Matches, fixes and checks article master data. Missing data is listed, never guessed.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Works on the article master data template in three modes.</dd><dt>Steps</dt><dd>Mode 1 matches the offer information to the template by EAN · Mode 2 fixes the formatting errors from a system rejection · Mode 3 explains what is missing and why</dd><dt>Input</dt><dd>Template file plus supplier offer file or system error file</dd><dt>Output</dt><dd>Analysis, plus a filled or corrected file in modes 1 and 2</dd></dl></details>
+          <div class="row" style="flex-wrap:wrap">
+            <div class="modes" role="group" aria-label="Mode"><button type="button" class="mode" data-m="1">Mode 1 · Match information</button><button type="button" class="mode" data-m="2">Mode 2 · Fix error formatting</button><button type="button" class="mode on" data-m="3">Mode 3 · What is missing</button></div>
+            <button class="acc" id="btn-amd" type="button">Run on sample</button>
           </div>
         </div>
+          <div class="card">
+            <h3><span class="tag g">1.3</span> Missing product data email</h3>
+            <p class="desc">Drafts the supplier email for missing mandatory article data, depending on the article type and data category.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Finds the supplier contact on the linked offer ticket and picks the email by article type (e.g. apparel, footwear, home textiles) and missing data category (material, origin, care, sizing).</dd><dt>Input</dt><dd>Data request ticket key</dd><dt>Output</dt><dd>Formatted email draft, buyer and ops team in copy</dd></dl></details>
+            <div class="row">
+              <input id="in-data" value="DAT-8812" aria-label="Data enrichment ticket key">
+              <button class="acc" id="btn-data" type="button">Draft email</button>
+            </div>
+          </div>
+          <div id="offer-out" class="output full" aria-live="polite" hidden></div>
+          <div class="output full" id="out1" aria-live="polite" hidden><h4><span id="out1-title">Output</span></h4><div id="out1-body"></div></div>
+          <div id="amd-out" class="output full" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
 
         <div class="group">
           <h4 class="group-title">2 · Purchase orders</h4>
           <div class="grid g1">
           <div class="card">
             <h3><span class="tag">2.1</span> PO creation workflow</h3>
-            <p class="desc">Places the purchase orders, links and processes the tickets, and marks the supplier confirmation as pending, in one run.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the full PO placement workflow, from the order ticket to the pending supplier confirmation.</dd><dt>Steps</dt><dd>Fill order fields → place the POs → close the order ticket → link it to the confirmation task → update the task: confirmation pending from supplier</dd><dt>Input</dt><dd>Order ticket key</dd><dt>Output</dt><dd>POs placed, tickets linked, confirmation task waiting for the supplier</dd></dl></details>
+            <p class="desc">Creates the purchase orders, links and processes the tickets, and marks the supplier confirmation as pending, in one run.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the full PO placement workflow, from the order ticket to the pending supplier confirmation.</dd><dt>Steps</dt><dd>Fill order fields → create the POs → close the order ticket → link it to the confirmation task → update the task: confirmation pending from supplier</dd><dt>Input</dt><dd>Order ticket key</dd><dt>Output</dt><dd>POs placed, tickets linked, confirmation task waiting for the supplier</dd></dl></details>
             <div class="row">
               <input id="in-po" value="ORD-61204" aria-label="Order ticket key">
               <button class="acc" id="btn-po" type="button">Run workflow</button>
@@ -332,13 +332,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
             </div>
           </div>
           <p class="desc" style="margin-top:0">PO status per user: closes confirmed tickets, alerts the user when action is needed and reminds suppliers before the delivery window.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Scans a buyer's open confirmation tickets and looks up every PO's status and delivery window.</dd><dt>Steps</dt><dd>All POs confirmed → ticket closes automatically · POs waiting for confirmation from us → the user is alerted · POs waiting for the supplier close to the delivery window → reminders are sent: the 1st to the supplier only, the 2nd as an escalation with the buyer and ops team in copy</dd><dt>Input</dt><dd>User</dd><dt>Output</dt><dd>Status table with action and supplier follow-up flags, auto-closed tickets, user alert and supplier reminders</dd></dl></details>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Scans a buyer's open confirmation tickets and looks up every PO's status and delivery window.</dd><dt>Steps</dt><dd>All POs confirmed → ticket closes automatically · POs waiting for confirmation from us → the user is alerted · POs waiting for the supplier close to the delivery window → reminders are sent: the 1st to the supplier only, the 2nd as an escalation with the buyer and ops team in copy · the date of each reminder is logged, so no supplier is chased twice</dd><dt>Input</dt><dd>User</dd><dt>Output</dt><dd>Status table with action and supplier follow-up flags, reminder history, auto-closed tickets and a status email to the user</dd></dl></details>
           <div class="chips" id="chips"></div>
-          <div class="tbl" style="margin-top:10px">
+          <div class="tbl po-tbl" style="margin-top:10px">
             <table>
-              <thead><tr><th>Ticket</th><th>Supplier</th><th>Delivery window</th><th>PO status</th><th>POs</th><th>Action needed</th><th>Supplier follow-up needed</th><th>Reminders</th></tr></thead>
+              <thead><tr><th>Ticket</th><th>Supplier</th><th>Delivery window</th><th>PO status</th><th>POs</th><th>Action needed</th><th>Supplier follow-up needed</th><th>1st reminder sent</th><th>2nd reminder sent</th><th>Actions</th></tr></thead>
               <tbody id="tbody"></tbody>
             </table>
+          </div>
+          <div class="row" style="flex-wrap:wrap;align-items:center;margin-top:10px;gap:8px">
+            <label for="in-rem" class="desc" style="margin:0;font-weight:600;color:var(--ink)">Draft reminder:</label>
+            <input id="in-rem" placeholder="REC-XXXX" style="flex:0 1 160px" aria-label="Ticket key for a reminder">
+            <button class="ghost" type="button" id="btn-rem1">1st</button>
+            <button class="ghost esc" type="button" id="btn-rem2">2nd</button>
+            <span class="desc" style="margin:0">1st = supplier only · 2nd = escalation, buyer and ops team in copy</span>
+          </div>
+          <div class="row" style="flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px">
+            <span class="desc" style="margin:0" id="totals"></span>
+            <button class="acc" type="button" id="btn-status">Send status email</button>
           </div>
           <div class="output" id="out" aria-live="polite" hidden>
             <h4><span id="out-title">Output</span></h4>
@@ -348,40 +359,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           </div>
         </div>
 
+
         <div class="group">
-          <h4 class="group-title">3 · Offers and product data</h4>
-          <div class="grid g3">
+          <h4 class="group-title">3 · Supplier issues and returns</h4>
+          <div class="grid g2">
           <div class="card">
-          <h3><span class="tag g">3.1</span> Offer file analyser</h3>
-          <p class="desc">Checks a supplier offer file before upload. Runs on a sample offer with EAN, Brand, Model, Colour, Size, Qty, WSP, RRP.</p>
-          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Checks a supplier offer file before it is uploaded.</dd><dt>Steps</dt><dd>Mandatory fields, EAN length and checksum, duplicate EANs, prices (WSP above RRP, zero, decimal comma), zero quantities</dd><dt>Input</dt><dd>Offer file (Excel or CSV in the live tool) and an optional buyer comment</dd><dt>Output</dt><dd>Summary and issues by row: blocking, auto-fixed and warnings</dd></dl></details>
-          <label for="in-comment" class="desc" style="display:block;margin:8px 0 4px">Buyer comment (optional)</label>
-          <input id="in-comment" value="exclude zero-qty rows" style="width:100%;margin-bottom:10px;flex:none">
-          <div class="row" style="flex-wrap:wrap">
-            <button class="acc" id="btn-sample" type="button">Analyse sample offer</button>
-          </div>
-          
-        </div>
-          <div class="card">
-          <h3><span class="tag g">3.2</span> Article master data</h3>
-          <p class="desc">Matches, fixes and checks article master data. Missing data is listed, never guessed.</p>
-          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Works on the article master data template in three modes.</dd><dt>Steps</dt><dd>Mode 1 matches the offer information to the template by EAN · Mode 2 fixes the formatting errors from a system rejection · Mode 3 explains what is missing and why</dd><dt>Input</dt><dd>Template file plus supplier offer file or system error file</dd><dt>Output</dt><dd>Analysis, plus a filled or corrected file in modes 1 and 2</dd></dl></details>
-          <div class="row" style="flex-wrap:wrap">
-            <div class="modes" role="group" aria-label="Mode"><button type="button" class="mode" data-m="1">Mode 1 · Match information</button><button type="button" class="mode" data-m="2">Mode 2 · Fix error formatting</button><button type="button" class="mode on" data-m="3">Mode 3 · What is missing</button></div>
-            <button class="acc" id="btn-amd" type="button">Run on sample</button>
-          </div>
-        </div>
-          <div class="card">
-            <h3><span class="tag g">3.3</span> Missing product data email</h3>
-            <p class="desc">Drafts the supplier email for missing mandatory article data, depending on the article type and data category.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Finds the supplier contact on the linked offer ticket and picks the email by article type (e.g. apparel, footwear, home textiles) and missing data category (material, origin, care, sizing).</dd><dt>Input</dt><dd>Data request ticket key</dd><dt>Output</dt><dd>Formatted email draft, buyer and ops team in copy</dd></dl></details>
+            <h3><span class="tag o">3.1</span> Delivery issue email</h3>
+            <p class="desc">Processes a warehouse issue ticket and informs the supplier, with the right email for the problem category and warehouse location.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Reads the issue ticket the warehouse raised at goods receipt and picks the email by problem category (missing, unannounced, wrong or damaged items) and warehouse location.</dd><dt>Input</dt><dd>Warehouse issue ticket key</dd><dt>Output</dt><dd>Email sent to the supplier and logged on the ticket</dd></dl></details>
             <div class="row">
-              <input id="in-data" value="DAT-8812" aria-label="Data enrichment ticket key">
-              <button class="acc" id="btn-data" type="button">Draft email</button>
+              <input id="in-issue" value="ISS-20431" aria-label="Warehouse issue ticket key">
+              <button class="acc" id="btn-issue" type="button">Send email</button>
             </div>
           </div>
-          <div id="offer-out" class="output full" aria-live="polite" hidden></div>
-          <div id="amd-out" class="output full" aria-live="polite" hidden></div>
+          <div class="card">
+            <h3><span class="tag o">3.2</span> Credit note and ticket</h3>
+            <p class="desc">Creates the credit note and pushes the ticket directly to the accounting team, with the articles file formatted properly, attached and linked.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Creates the credit note file and the accounting team's ticket from an issue ticket.</dd><dt>Steps</dt><dd>Read ticket → calculate credit value → build the articles file in the accounting format → create ticket directly in the accounting queue → attach → link</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Ticket for the accounting team with the formatted articles file attached, linked to the issue</dd></dl></details>
+            <div class="row">
+              <input id="in-cn" value="ISS-20431" aria-label="Issue ticket key for credit note">
+              <button class="acc" id="btn-cn" type="button">Create credit note</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="tag o">3.3</span> Destruction ticket</h3>
+            <p class="desc">Creates the destruction ticket for the responsible team, with the reason and evidence documented.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>For goods that cannot be sold or returned: opens the destruction ticket with all evidence.</dd><dt>Steps</dt><dd>Shows a preview first, then creates the ticket with the destruction reason, copies the evidence (photos, warehouse report), assigns it to the responsible team and links it to the issue</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Destruction ticket with reason and evidence, assigned to the responsible team and linked to the issue</dd></dl></details>
+            <div class="row">
+              <input id="in-des" value="ISS-20457" aria-label="Issue ticket key for destruction">
+              <button class="acc" id="btn-des" type="button">Create ticket</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="tag o">3.4</span> Supplier return request</h3>
+            <p class="desc">Creates the return ticket request for the warehouse, then shares the shipment details with the supplier automatically.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the supplier return in two parts, from the issue ticket to the supplier email.</dd><dt>Steps</dt><dd>Part 1: create the return ticket request for the warehouse (articles, quantities, reason) · Part 2: when the warehouse updates the ticket, read the shipment details (pickup date, carrier, tracking, warehouse location, articles) and email them to the supplier</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Return request ticket for the warehouse and an automatic email to the supplier</dd></dl></details>
+            <div class="row">
+              <input id="in-ret" value="ISS-20462" aria-label="Issue ticket key for supplier return">
+              <button class="acc" id="btn-ret-wh" type="button">Create return ticket for WH</button>
+              <button class="acc" id="btn-ret-sup" type="button">Email supplier</button>
+            </div>
+          </div>
+          </div>
+          <div class="output" id="out3" aria-live="polite" hidden>
+            <h4><span id="out3-title">Output</span></h4>
+            <div id="out3-body"></div>
           </div>
         </div>
 
@@ -406,12 +428,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
+
+
 <section id="evolution">
   <div class="wrap">
     <div class="sec-head"><div><h2>Process automation journey: scripts to AI</h2></div></div>
     <div class="timeline two">
       <div class="step"><div class="yr">2022–2023</div><h3>Scripts and data pipelines</h3><p>Supplier emails, ticket sync, inbound forecast vs capacity, daily delay report.</p><div class="stack">Python · SQL · Google Apps Script · Jira API</div></div>
-      <div class="step now"><div class="yr">Today</div><h3>AI agents and a control panel for the team</h3><p>Agents built on existing standardised processes, run from one panel by the team.</p><div class="stack">Claude Code · MCP (Jira, Google Workspace, Databricks) · internal agent platform</div></div>
+      <div class="step now"><div class="yr">2025–2026</div><h3>AI agents and a control panel for the team</h3><p>Agents built on existing standardised processes, run from one panel by the team.</p><div class="stack">Claude Code · MCP (Jira, Google Workspace, Databricks) · internal agent platform</div></div>
     </div>
   </div>
 </section>
@@ -442,13 +466,13 @@ const DATA = {
   anna: [
     {t:"REC-4817", s:"Fjordline Outdoor", seg:"Men, Unisex", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 confirmed · 1 waiting for us", pos:["PO7731024","PO7731025"], act:true, fu:false, late:false},
     {t:"REC-4799", s:"Arcadia Kids", seg:"Kids", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 waiting for us", pos:["PO7730988"], act:true, fu:false, late:false},
-    {t:"REC-4762", s:"Kestrel Sport", seg:"Boys, Kids", due:"2026-11-13", win:"2026-12-07 → 2026-12-25", st:"12 waiting for supplier", pos:["PO7729601","PO7729602","PO7729603","+9 more"], act:false, fu:true, late:true},
-    {t:"REC-4521", s:"Moreno Denim", seg:"Men", due:"2026-10-21", win:"2027-05-03 → 2027-05-21", st:"2 waiting for supplier", pos:["PO7701330","PO7701331"], act:false, fu:false, late:true},
+    {t:"REC-4762", s:"Kestrel Sport", seg:"Boys, Kids", due:"2026-11-13", win:"2026-12-07 → 2026-12-25", st:"12 waiting for supplier", pos:["PO7729601","PO7729602","PO7729603","+9 more"], act:false, fu:true, late:true, r1:"2026-11-14"},
+    {t:"REC-4521", s:"Moreno Denim", seg:"Men", due:"2026-10-21", win:"2027-05-03 → 2027-05-21", st:"2 waiting for supplier", pos:["PO7701330","PO7701331"], act:false, fu:false, late:true, r1:"2026-10-22", r2:"2026-10-29"},
     {t:"REC-4688", s:"Lumen Home", seg:"Home", due:"2026-12-07", win:"2027-02-01 → 2027-02-19", st:"1 waiting for supplier", pos:["PO7720410"], act:false, fu:false, late:false},
     {t:"REC-4610", s:"Velta Shoes", seg:"Women", due:"2027-07-26", win:"2027-09-20 → 2027-10-08", st:"4 waiting for supplier", pos:["PO7712201","PO7712202","PO7712203","PO7712204"], act:false, fu:false, late:false}
   ],
   marco: [
-    {t:"REC-4840", s:"Birchwood & Co", seg:"Women", due:"2026-11-15", win:"2026-12-01 → 2026-12-19", st:"3 waiting for supplier", pos:["PO7733110","PO7733111","PO7733112"], act:false, fu:true, late:true},
+    {t:"REC-4840", s:"Birchwood & Co", seg:"Women", due:"2026-11-15", win:"2026-12-01 → 2026-12-19", st:"3 waiting for supplier", pos:["PO7733110","PO7733111","PO7733112"], act:false, fu:true, late:true, r1:"2026-11-12"},
     {t:"REC-4831", s:"Corsa Bags", seg:"Accessories", due:"2026-11-18", win:"2026-12-14 → 2027-01-08", st:"All confirmed · ticket closed automatically", pos:["PO7732901","PO7732902"], act:false, fu:false, late:false},
     {t:"REC-4702", s:"Northpeak Knitwear", seg:"Men, Women", due:"2027-01-12", win:"2027-03-01 → 2027-03-19", st:"1 waiting for supplier", pos:["PO7724005"], act:false, fu:false, late:false}
   ]
@@ -458,70 +482,53 @@ const $ = id => document.getElementById(id);
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
-function showText(title, text){
-  $("out").hidden=false;
-  $("out-title").textContent = "Sample email · " + title;
-  $("out-body").innerHTML = "<pre>"+esc(text)+"</pre>";
-  if(window.__ready) $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+// show each result right under the row of the tool that was clicked
+let lastCard=null;
+document.addEventListener("click",e=>{const c=e.target.closest(".card"); if(c) lastCard=c;},true);
+function place(el){
+  if(!lastCard || !window.__ready) return;
+  const grid=lastCard.parentElement;
+  const cards=[...grid.children].filter(c=>c.classList.contains("card"));
+  const row=cards.filter(c=>Math.abs(c.offsetTop-lastCard.offsetTop)<4);
+  el.classList.add("full");
+  row[row.length-1].after(el);
+  grid.querySelectorAll(":scope > .output").forEach(o=>{ if(o!==el) o.hidden=true; });
 }
-function showLog(title, lines, text){
-  $("out").hidden=false;
-  $("out-title").textContent = title;
-  $("out-body").innerHTML = '<ul class="log">'+lines.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul>";
-  if(window.__ready) $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+function showText(title, text, box){
+  box = box || "out";
+  place($(box)); $(box).hidden=false;
+  $(box+"-title").textContent = "Sample email · " + title;
+  $(box+"-body").innerHTML = "<pre>"+esc(text)+"</pre>";
+  if(window.__ready) $(box).scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showLog(title, lines, box){
+  box = box || "out";
+  place($(box)); $(box).hidden=false;
+  $(box+"-title").textContent = title;
+  $(box+"-body").innerHTML = '<ul class="log">'+lines.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul>";
+  if(window.__ready) $(box).scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-function render(user){
-  const rows = DATA[user];
-  const act = rows.filter(r=>r.act).length, fu = rows.filter(r=>r.fu).length;
-  $("chips").innerHTML =
-    '<span class="chip">Tickets <b>'+rows.length+'</b></span>'+
-    '<span class="chip a">Action needed <b>'+act+'</b></span>'+
-    '<span class="chip f">Supplier follow-up needed <b>'+fu+'</b></span>';
-  $("tbody").innerHTML = rows.map((r,i)=>
-    '<tr>'+
-    '<td class="mono">'+esc(r.t)+'</td>'+
-    '<td><b>'+esc(r.s)+'</b><br><span style="color:var(--muted);font-size:12px">'+esc(r.seg)+'</span></td>'+
-    '<td class="num">'+esc(r.win)+'</td>'+
-    '<td>'+esc(r.st)+'</td>'+
-    '<td class="pos">'+r.pos.map(esc).join(", ")+'</td>'+
-    '<td>'+(r.act?'<span class="pill yes">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
-    '<td>'+(r.fu?'<span class="pill fu">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
-    '<td>'+(/supplier/.test(r.st)?'<span style="display:flex;gap:4px"><button class="ghost" type="button" data-i="'+i+'" data-n="1">1st</button><button class="ghost esc" type="button" data-i="'+i+'" data-n="2">2nd</button></span>':'—')+'</td>'+
-    '</tr>').join("");
-  if(window.__ready) showText("PO status summary for "+NAMES[user],
-`To: ${NAMES[user]}
-Subject: PO status ${new Date().toISOString().slice(0,10)} · ${rows.length} tickets, ${act} need action
-
-Action needed today (${act}):
-${rows.filter(r=>r.act).map(r=>"• "+r.t+" "+r.s+": "+r.st).join("\n")||"• none"}
-
-Closed automatically (${rows.filter(r=>/closed automatically/.test(r.st)).length}):
-${rows.filter(r=>/closed automatically/.test(r.st)).map(r=>"• "+r.t+" "+r.s+": all POs confirmed").join("\n")||"• none"}
-
-Supplier follow-up needed (${fu}):
-${rows.filter(r=>r.fu).map(r=>"• "+r.t+" "+r.s+": "+r.st).join("\n")||"• none"}
-
-Reminders are sent automatically to suppliers close to their delivery window.`);
-  $("tbody").querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>{
-    const r = rows[+b.dataset.i]; const second = b.dataset.n==="2";
-    const mail = "orders@"+r.s.toLowerCase().replace(/[^a-z]/g,"")+".example";
-    if(second){ showText("2nd reminder (escalation) · "+r.t,
+let CUR="anna";
+function today(){return new Date().toISOString().slice(0,10);}
+function reminderMail(r, second){
+  const mail = "orders@"+r.s.toLowerCase().replace(/[^a-z]/g,"")+".example";
+  if(second) return ["2nd reminder (escalation) · "+r.t,
 `To: ${mail}
 Cc: buyer, supply-ops team
 Subject: Second reminder: reconfirmation overdue for ${r.s} (${r.t})
 
 Dear ${r.s} team,
 
-We have not yet received your reconfirmation for these purchase orders, despite our first reminder:
+We have not yet received your reconfirmation for these purchase orders, despite our first reminder${r.r1?" of "+r.r1:""}:
 ${r.pos.map(p=>"  - "+p).join("\n")}
 
 Planned delivery window: ${r.win}.
 Without confirmation within 2 working days we cannot reserve warehouse capacity for this delivery.
 
 Kind regards,
-Supply Operations · Halden Retail`); return; }
-    showText("1st reminder · "+r.t,
+Supply Operations · Halden Retail`];
+  return ["1st reminder · "+r.t,
 `To: ${mail}
 Subject: Reminder: please reconfirm POs for ${r.s} (${r.t})
 
@@ -535,11 +542,65 @@ Planned delivery window: ${r.win}
 Please confirm quantities and delivery dates by reply, or let us know about any blockers so we can plan warehouse capacity.
 
 Kind regards,
-Supply Operations · Halden Retail`);
-  }));
+Supply Operations · Halden Retail`];
 }
+function sendReminder(r, second){
+  const [title, text] = reminderMail(r, second);
+  if(second) r.r2 = today(); else r.r1 = today();
+  render(CUR, true);
+  showText(title + " · logged as sent", text);
+}
+function render(user, keepOutput){
+  CUR = user;
+  const rows = DATA[user];
+  const act = rows.filter(r=>r.act).length, fu = rows.filter(r=>r.fu).length;
+  $("chips").innerHTML =
+    '<span class="chip">Tickets <b>'+rows.length+'</b></span>'+
+    '<span class="chip a">Action needed <b>'+act+'</b></span>'+
+    '<span class="chip f">Supplier follow-up needed <b>'+fu+'</b></span>';
+  const dash = '<span style="color:var(--muted)">—</span>';
+  $("tbody").innerHTML = rows.map((r,i)=>{
+    const waitSup = /supplier/.test(r.st);
+    return '<tr>'+
+    '<td class="mono">'+esc(r.t)+'</td>'+
+    '<td><b>'+esc(r.s)+'</b><br><span style="color:var(--muted);font-size:12px">'+esc(r.seg)+'</span></td>'+
+    '<td class="num">'+esc(r.win)+'</td>'+
+    '<td>'+esc(r.st)+'</td>'+
+    '<td class="pos">'+r.pos.map(esc).join(", ")+'</td>'+
+    '<td>'+(r.act?'<span class="pill yes">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
+    '<td>'+(r.fu?'<span class="pill fu">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
+    '<td class="num">'+(r.r1?esc(r.r1):dash)+'</td>'+
+    '<td class="num">'+(r.r2?esc(r.r2):dash)+'</td>'+
+    '<td>'+(waitSup?'<span style="display:flex;gap:4px"><button class="ghost" type="button" data-i="'+i+'" data-n="1">1st</button><button class="ghost esc" type="button" data-i="'+i+'" data-n="2">2nd</button></span>':dash)+'</td>'+
+    '</tr>';}).join("");
+  $("totals").innerHTML = 'Total tickets: <b>'+rows.length+'</b> · Action needed: <b>'+act+'</b> · Supplier follow-up needed: <b>'+fu+'</b>';
+  $("tbody").querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>sendReminder(rows[+b.dataset.i], b.dataset.n==="2")));
+}
+function statusEmail(){
+  const rows = DATA[CUR], act = rows.filter(r=>r.act), fu = rows.filter(r=>r.fu), closed = rows.filter(r=>/closed automatically/.test(r.st));
+  showText("PO status summary for "+NAMES[CUR],
+`To: ${NAMES[CUR]}
+Subject: PO status ${today()} · ${rows.length} tickets, ${act.length} need action
 
-$("btn-run").addEventListener("click",()=>render($("sel-user").value));
+Action needed today (${act.length}):
+${act.map(r=>"• "+r.t+" "+r.s+": "+r.st).join("\n")||"• none"}
+
+Closed automatically (${closed.length}):
+${closed.map(r=>"• "+r.t+" "+r.s+": all POs confirmed").join("\n")||"• none"}
+
+Supplier follow-up needed (${fu.length}):
+${fu.map(r=>"• "+r.t+" "+r.s+": "+r.st+(r.r1?" (1st reminder sent "+r.r1+")":"")).join("\n")||"• none"}`);
+}
+$("btn-run").addEventListener("click",()=>{render($("sel-user").value); statusEmail();});
+$("btn-status").addEventListener("click",statusEmail);
+function remFromBar(second){
+  const k = $("in-rem").value.trim().toUpperCase();
+  const r = DATA[CUR].find(x=>x.t===k);
+  if(!r){ showLog("Ticket not found", ["No open ticket "+(k||"(empty)")+" for "+NAMES[CUR]+": try one from the table, e.g. "+DATA[CUR].find(x=>/supplier/.test(x.st)).t]); return; }
+  sendReminder(r, second);
+}
+$("btn-rem1").addEventListener("click",()=>remFromBar(false));
+$("btn-rem2").addEventListener("click",()=>remFromBar(true));
 $("btn-issue").addEventListener("click",()=>{
   const k = $("in-issue").value.trim()||"ISS-20431";
   showText("sent to supplier · from warehouse ticket "+k,
@@ -560,7 +621,7 @@ Please let us know by Friday whether you prefer a return or a credit note for th
 Kind regards,
 Supply Operations · Halden Retail
 
-[Sent to the supplier and logged on ${k} · skill 1.1]`);
+[Sent to the supplier and logged on ${k} · tool 3.1]`, "out3");
 });
 $("btn-cn").addEventListener("click",()=>{
   const k = $("in-cn").value.trim()||"ISS-20431";
@@ -569,10 +630,10 @@ $("btn-cn").addEventListener("click",()=>{
   showLog("Credit note and ticket created · "+note+" · "+cn,[
     "Read "+k+": supplier Fjordline Outdoor, 30 affected items",
     "Calculated credit value from PO prices: €1,914.00",
-    "Built credit note file "+note+".xlsx: 2 lines, €1,914.00",
+    "Built the articles file "+note+".xlsx in the accounting format: 2 articles, quantities, PO prices, total €1,914.00",
     "Created ticket "+cn+" directly in the accounting team's queue with supplier, amount, reason and credit note number",
-    "Attached the credit note file and linked "+cn+" to "+k
-  ]);
+    "Attached the articles file and linked "+cn+" to "+k
+  ], "out3");
 });
 $("btn-data").addEventListener("click",()=>{
   const k = $("in-data").value.trim()||"DAT-8812";
@@ -594,7 +655,7 @@ The full list is attached. Could you send the completed file by Wednesday?
 Kind regards,
 Supply Operations · Halden Retail
 
-[Contact found via linked offer ticket OFR-3307 · skill 3.3]`);
+[Contact found via linked offer ticket OFR-3307 · tool 1.3]`, "out1");
 });
 
 let lastReturn=null;
@@ -605,7 +666,7 @@ $("btn-ret-wh").addEventListener("click",()=>{
     "Read "+k+": Moreno Denim, 2 articles, 46 items, wrong fit, return agreed",
     "Created "+lastReturn+" for the South Hub returns team: articles, quantities and reason",
     "Linked "+lastReturn+" to "+k,
-    "Next: when the warehouse adds the shipment details, use \"Email supplier\""]);
+    "Next: when the warehouse adds the shipment details, use \"Email supplier\""], "out3");
 });
 $("btn-ret-sup").addEventListener("click",()=>{
   const r=lastReturn||"RTN-6209";
@@ -626,7 +687,7 @@ Tracking: NF-58201477
 Address: Logistics Avenue 88, 80939 Southgate, gate 4
 
 Kind regards,
-Supply Operations · Halden Retail`);
+Supply Operations · Halden Retail`, "out3");
 });
 $("btn-des").addEventListener("click",()=>{
   const k=$("in-des").value.trim()||"ISS-20457";
@@ -637,14 +698,14 @@ $("btn-des").addEventListener("click",()=>{
     "Created "+d+" with supplier, quantities and reason",
     "Copied 4 photos and the warehouse report from "+k,
     "Assigned "+d+" to the responsible team: warehouse quality, North Hub",
-    "Linked "+d+" to "+k]);
+    "Linked "+d+" to "+k], "out3");
 });
 $("btn-po").addEventListener("click",()=>{
   const k=$("in-po").value.trim()||"ORD-61204";
   const cf="OCF-"+(7000+Math.floor(Math.random()*900));
   showLog("PO creation workflow · "+k,[
     "Filled order fields: supplier Moreno Denim, 2 POs, inbound week 2027-W18, warehouse South Hub",
-    "Placed 2 purchase orders: PO7741502, PO7741503",
+    "Created 2 purchase orders: PO7741502, PO7741503",
     "Order ticket "+k+" updated with the PO numbers and closed",
     "Linked "+k+" to confirmation task "+cf,
     "Updated "+cf+": PO numbers posted, status set to \"Confirmation pending from supplier\""]);
@@ -724,7 +785,7 @@ function analyseOffer(text,name){
   let html='<div class="chips" style="margin-bottom:8px"><span class="chip">Rows <b>'+rows.length+'</b></span><span class="chip a">Ready <b>'+ok+'</b></span><span class="chip d">Blocking issues <b>'+blocking+'</b></span><span class="chip f">Auto-fixed or warnings <b>'+(comma+zero)+'</b></span></div>';
   if(missingCols.length) html+='<p class="desc" style="color:var(--bad)">Missing columns: '+missingCols.join(", ")+'</p>';
   html+='<ul class="log">'+(issues.length?issues.map(x=>'<li class="'+x[0]+'">'+esc(x[1])+'</li>').join(""):'<li>No issues found</li>')+'</ul>';
-  $("offer-out").hidden=false; $("offer-out").innerHTML=html; $("offer-out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  place($("offer-out")); $("offer-out").hidden=false; $("offer-out").innerHTML=html; $("offer-out").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 $("btn-sample").addEventListener("click",()=>analyseOffer(SAMPLE,"sample offer"));
 let amdMode="3";
@@ -742,7 +803,7 @@ $("btn-amd").addEventListener("click",()=>{
       arts.map(a=>'<tr><td class="mono">'+a[0]+'</td>'+cell(a[1])+cell(a[2])+'<td>'+(a[3]||"—")+'</td></tr>').join("")+'</tbody></table>'+
       '<ul class="log"><li>2 of 6 articles complete</li><li class="w">Upper material missing for 2 articles: mandatory for footwear, not guessed</li><li class="w">Country of origin missing for 2 articles: mandatory for customs</li><li class="w">Category fields missing for 2 articles (heel height, shaft height)</li><li>Supplier request drafted listing the 4 incomplete articles</li></ul>';
   }
-  $("amd-out").hidden=false; $("amd-out").innerHTML=html; $("amd-out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  place($("amd-out")); $("amd-out").hidden=false; $("amd-out").innerHTML=html; $("amd-out").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 render("anna");
 window.__ready=true;
