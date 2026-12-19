@@ -74,7 +74,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .kpis b{font-family:var(--f-display)}
 .kpis span{color:var(--muted);margin:0 4px}
 .intro .role{color:var(--accent);font-weight:600;font-size:14px}
-.intro h1{font-size:clamp(26px,3.4vw,38px);max-width:24ch;line-height:1.15}
+.intro h1{font-size:clamp(26px,3.4vw,38px);max-width:40ch;line-height:1.15}
 .intro p{max-width:65ch;color:var(--muted);margin:12px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -84,6 +84,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 #impact{padding-bottom:28px}
 .stat strong{display:block;font-family:var(--f-display);font-size:22px}
 .stat span{color:var(--muted);font-size:13px}
+.hero{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:34px 0 8px;color:var(--ink)}
+.hero-sub{font-size:16px;line-height:1.6;max-width:680px;margin:0;color:var(--muted)}
 .note{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--ink);background:var(--accent-soft);border-radius:14px;padding:9px 16px 9px 12px}
 .note-ico{font-size:18px;line-height:1}
 
@@ -139,6 +141,7 @@ button.ghost.esc{background:var(--ok-soft);color:var(--ok)}
 .chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
 .chip b{font-variant-numeric:tabular-nums}
 .chip.a{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.act{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .chip.f{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
 .chip.d{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
@@ -150,6 +153,7 @@ td.mono{white-space:nowrap}
 tr.late td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px}
 .pill.yes{background:var(--ok-soft);color:var(--ok)}
+.pill.act{background:var(--accent-soft);color:var(--accent)}
 .pill.no{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 .pill.fu{background:var(--warn-soft);color:var(--warn)}
 .pill.auto{background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
@@ -187,6 +191,18 @@ details.info dd{margin:0}
 /* timeline */
 .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pipe{display:grid;grid-template-columns:minmax(150px,.8fr) 34px 4fr;align-items:center}
+.pnode{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pnode .hd{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ink)}
+.pnode svg{width:30px;height:30px;padding:6px;border-radius:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);flex:none}
+.pnode p{margin:5px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.pipe>.pnode{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.parr{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;font-weight:600}
+.agent{position:relative;background:var(--panel);border:1.5px solid var(--accent);border-radius:12px;padding:22px 18px 14px;display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:start}
+.agent>.parr{padding-top:4px}
+.agent .cap{position:absolute;top:-11px;left:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+.agent .chk svg{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.agent .stop{font-weight:600;color:var(--ok)}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:4px solid var(--line)}
 .step.now{border-top-color:var(--accent)}
 .step .yr{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:500}
@@ -218,6 +234,10 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
 @media (max-width:900px){
+  .pipe,.agent{grid-template-columns:1fr}
+  .parr{height:28px;transform:rotate(90deg)}
+  .pipe>.parr{height:40px}
+  .agent>.parr{padding-top:0}
   .grid.g3{grid-template-columns:1fr}
   .actions{grid-template-columns:1fr}
   .stats,.timeline{grid-template-columns:repeat(2,1fr)}
@@ -235,6 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .method div{border-left:0;border-top:1px solid var(--line)}
   .method div:first-child{border-top:0}
   .row{flex-direction:column}
+  #in-rem{flex:0 0 auto!important;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -245,15 +266,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap">
     <div class="brand"><b>Georgios Tseros</b><span class="tagline">Portfolio · Samples of my AI agents and Python/SQL scripts for supply chain operations</span></div>
     <nav aria-label="Sections">
-      <a href="#demo">Live demo</a>
-      <a href="#evolution">Automation journey</a>
-      <a href="#cases">Code samples</a>
+      <a href="#demo">Demo</a>
+      <a href="#integrations">How it works</a>
+      <a href="#evolution">Journey</a>
+      <a href="#cases">Code</a>
     </nav>
   </div>
 </header>
 
 <main>
 <div class="wrap intro">
+  <h1 class="hero">Supply Chain Operations &amp; Automation</h1>
+  <p class="hero-sub">I build AI agents and scripts that my team uses daily for supplier follow-ups, credit notes, returns and product data.</p>
   <div class="note"><span class="note-ico" aria-hidden="true">👋</span><span>Feel free to click around: everything here runs on made-up data. All companies, suppliers, tickets and orders are invented.</span></div>
 </div>
 
@@ -262,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="sec-head">
       <div>
         <h2>Live demo: Ops Control Panel</h2>
-        <p>Each button runs an AI agent or an automated workflow. Some, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.</p>
+        <p>In the real tool, each button runs an AI agent or an automated workflow, and some also run on a schedule. This demo shows the same steps with sample data.</p>
       </div>
     </div>
 
@@ -332,7 +356,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
             </div>
           </div>
           <p class="desc" style="margin-top:0">PO status per user: closes confirmed tickets, alerts the user when action is needed and reminds suppliers before the delivery window.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Scans a buyer's open confirmation tickets and looks up every PO's status and delivery window.</dd><dt>Steps</dt><dd>All POs confirmed → ticket closes automatically · POs waiting for confirmation from us → the user is alerted · POs waiting for the supplier close to the delivery window → reminders are sent: the 1st to the supplier only, the 2nd as an escalation with the buyer and ops team in copy · the date of each reminder is logged, so no supplier is chased twice</dd><dt>Input</dt><dd>User</dd><dt>Output</dt><dd>Status table with action and supplier follow-up flags, reminder history, auto-closed tickets and a status email to the user</dd></dl></details>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Scans a buyer's open confirmation tickets and looks up every PO's status and delivery window.</dd><dt>Steps</dt><dd>All POs confirmed → ticket closes automatically · POs waiting for confirmation from us → the user is alerted · POs waiting for the supplier close to the delivery window → reminders are sent: the 1st to the supplier only, the 2nd as an escalation with the buyer and ops team in copy · the date of each reminder is logged, so no reminder is sent twice</dd><dt>Input</dt><dd>User</dd><dt>Output</dt><dd>Status table with action and supplier follow-up flags, reminder history, auto-closed tickets and a status email to the user</dd></dl></details>
           <div class="chips" id="chips"></div>
           <div class="tbl po-tbl" style="margin-top:10px">
             <table>
@@ -411,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h4 class="group-title">4 · Team</h4>
           <div class="grid g1">
           <div class="card">
-            <h3><span class="tag">4</span> Team performance dashboard</h3>
+            <h3><span class="tag">4</span> Team workload dashboard</h3>
             <p class="desc">Workload, processing time and SLA per person, today or this week, so work can be rebalanced and the SLA kept on track.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Steps</dt><dd>Reads the ticket history, counts each ticket once, and measures processing time and SLA against the team target</dd><dt>Input</dt><dd>Period: today or this week</dd><dt>Output</dt><dd>Compact table per person: tickets closed (first-time closures), average processing time and share within SLA, plus team totals and the offer backlog</dd></dl></details>
             <div class="row">
@@ -430,11 +454,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 
 
+<section id="integrations">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>How the agents work</h2></div></div>
+    <div class="pipe">
+      <div class="pnode"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Start</div><p>One click or a schedule</p></div>
+      <div class="parr" aria-hidden="true">→</div>
+      <div class="agent"><span class="cap">AI agent · Claude Code</span>
+        <div class="pnode"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Read</div><p>Jira, Google Workspace and Databricks via MCP, Excel templates</p></div>
+        <div class="parr" aria-hidden="true">→</div>
+        <div class="pnode chk"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Check</div><p>EANs, prices, duplicates, missing data. <span class="stop">Issues are flagged to the user.</span></p></div>
+        <div class="parr" aria-hidden="true">→</div>
+        <div class="pnode"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Act</div><p>Supplier emails, tickets, credit notes, status reports, Excel files (Python)</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="evolution">
   <div class="wrap">
     <div class="sec-head"><div><h2>Process automation journey: scripts to AI</h2></div></div>
     <div class="timeline two">
-      <div class="step"><div class="yr">2022–2023</div><h3>Scripts and data pipelines</h3><p>Supplier emails, ticket sync, inbound forecast vs capacity, daily delay report.</p><div class="stack">Python · SQL · Google Apps Script · Jira API</div></div>
+      <div class="step"><div class="yr">2022–2024</div><h3>Scripts and data pipelines</h3><p>Supplier emails, ticket sync, inbound forecast vs capacity, daily delay report.</p><div class="stack">Python · SQL · Google Apps Script · Jira API</div></div>
       <div class="step now"><div class="yr">2025–2026</div><h3>AI agents and a control panel for the team</h3><p>Agents built on existing standardised processes, run from one panel by the team.</p><div class="stack">Claude Code · MCP (Jira, Google Workspace, Databricks) · internal agent platform</div></div>
     </div>
   </div>
@@ -446,7 +487,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="cases">
       <article class="case"><div class="kind">Supplier communication</div><h3>Supplier email pipeline</h3><p class="desc" style="margin:0">Tickets → clean order sheet → the right HTML email per incoterm, order type and warehouse, with a history log.</p><div class="stack">Python · Apps Script · ticket API</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/supplier-email-pipeline" target="_blank" rel="noopener">View sample on GitHub →</a></article>
       <article class="case"><div class="kind">Planning</div><h3>Inbound forecast vs capacity</h3><p class="desc" style="margin:0">SQL with window functions picks the latest planned purchases → daily inbound per warehouse vs capacity, with big items tracked separately.</p><div class="stack">SQL (window functions) · Python · pandas</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/inbound-forecast-capacity" target="_blank" rel="noopener">View sample on GitHub →</a></article>
-      <article class="case"><div class="kind">Monitoring</div><h3>Daily delivery-delay alert</h3><p class="desc" style="margin:0">A SQL query finds late deliveries every morning → one team report, supplier reminders, no one chased twice.</p><div class="stack">SQL · Python · HTML email</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/delivery-delay-alert" target="_blank" rel="noopener">View sample on GitHub →</a></article>
+      <article class="case"><div class="kind">Monitoring</div><h3>Daily delivery-delay alert</h3><p class="desc" style="margin:0">A SQL query finds late deliveries every morning → one team report, supplier reminders, no duplicate reminders.</p><div class="stack">SQL · Python · HTML email</div><a class="code-link" href="https://github.com/georgiostseros/georgiostseros.github.io/tree/main/delivery-delay-alert" target="_blank" rel="noopener">View sample on GitHub →</a></article>
     </div>
   </div>
 </section>
@@ -556,7 +597,7 @@ function render(user, keepOutput){
   const act = rows.filter(r=>r.act).length, fu = rows.filter(r=>r.fu).length;
   $("chips").innerHTML =
     '<span class="chip">Tickets <b>'+rows.length+'</b></span>'+
-    '<span class="chip a">Action needed <b>'+act+'</b></span>'+
+    '<span class="chip act">Action needed <b>'+act+'</b></span>'+
     '<span class="chip f">Supplier follow-up needed <b>'+fu+'</b></span>';
   const dash = '<span style="color:var(--muted)">—</span>';
   $("tbody").innerHTML = rows.map((r,i)=>{
@@ -567,7 +608,7 @@ function render(user, keepOutput){
     '<td class="num">'+esc(r.win)+'</td>'+
     '<td>'+esc(r.st)+'</td>'+
     '<td class="pos">'+r.pos.map(esc).join(", ")+'</td>'+
-    '<td>'+(r.act?'<span class="pill yes">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
+    '<td>'+(r.act?'<span class="pill act">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
     '<td>'+(r.fu?'<span class="pill fu">Yes</span>':'<span class="pill no">No</span>')+'</td>'+
     '<td class="num">'+(r.r1?esc(r.r1):dash)+'</td>'+
     '<td class="num">'+(r.r2?esc(r.r2):dash)+'</td>'+

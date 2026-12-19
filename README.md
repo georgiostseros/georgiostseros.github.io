@@ -13,11 +13,11 @@ Portfolio of the operations tools I build for my team: AI agents, a one-click co
 | [`inbound-forecast-capacity/`](inbound-forecast-capacity) | Latest planned purchases → daily inbound per warehouse vs capacity, big items separately | SQL · Python · pandas |
 | [`delivery-delay-alert/`](delivery-delay-alert) | Daily late-delivery report for the team and reminders to suppliers | SQL · Python |
 
-The code projects are rebuilt from scripts I wrote at work. Each README says what was original and what is new. All companies, suppliers, tickets and purchase orders are invented; the real tools run on internal systems and are not published.
+The code projects are rebuilt from scripts I wrote at work. Each README says what was original and what is new. The demo page shows the same steps with sample data. All companies, suppliers, tickets and purchase orders are invented; the real tools run on internal systems and are not published.
 
 ## Tools shown in the demo
 
-Ordered like the process: offer → purchase order → delivery issues → team performance. Some tools, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.
+Ordered like the process: offer → purchase order → delivery issues → team workload. Some tools, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.
 
 | Tool | What it does |
 |---|---|
@@ -30,7 +30,7 @@ Ordered like the process: offer → purchase order → delivery issues → team 
 | Credit note and ticket | Creates the credit note and pushes the ticket directly to the accounting team, with the articles file formatted properly, attached and linked |
 | Destruction ticket | Creates the destruction ticket for the responsible team, with the reason and evidence documented |
 | Supplier return request | Creates the return ticket request for the warehouse, then emails the shipment details to the supplier |
-| Team performance dashboard | Workload, processing time and SLA per person, today or this week, so work can be rebalanced and the SLA kept on track |
+| Team workload dashboard | Workload, processing time and SLA per person, today or this week, so work can be rebalanced and the SLA kept on track |
 
 ## Contact
 
