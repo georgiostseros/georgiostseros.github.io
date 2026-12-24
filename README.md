@@ -1,6 +1,6 @@
-# Georgios Tseros · Supply Chain Operations & Automation
+# Georgios Tseros · Supply Chain Operations, Automation & Analytics
 
-Portfolio of the operations tools I build for my team: AI agents, a one-click control panel, and earlier Python/SQL automations.
+Portfolio of the operations tools I build for my team (AI agents, a one-click control panel and earlier Python/SQL automations) and of how I track inbound KPIs and SLAs.
 
 **Live page:** see the GitHub Pages link in this repository's "About" section.
 
@@ -8,12 +8,15 @@ Portfolio of the operations tools I build for my team: AI agents, a one-click co
 
 | Folder / file | What it is | Stack |
 |---|---|---|
-| `index.html` | Interactive demo of my Ops Control Panel, plus how the automation evolved from scripts to AI | HTML · JavaScript |
+| `index.html` | AI Automation tab (opens by default): interactive demo of my Ops Control Panel, how the agents work, and how the automation evolved from scripts to AI | HTML · JavaScript |
+| `analytics.html` | Analytics tab: inbound operations dashboard built from ~1,000 sample PO lines: KPI tiles (OTIF, delivery on promise, shipping notices, overdue POs), overall status, delivery trend, inbound forecast vs capacity, daily inbound check by shipping notice with follow-up list, supplier scorecard, FCA forwarder comparison; sample data downloadable as CSV | HTML · JavaScript (SVG charts) |
 | [`supplier-email-pipeline/`](supplier-email-pipeline) | Tickets → clean order sheet → the right HTML supplier email per incoterm, order type and warehouse | Python · Apps Script |
 | [`inbound-forecast-capacity/`](inbound-forecast-capacity) | Latest planned purchases → daily inbound per warehouse vs capacity, big items separately | SQL · Python · pandas |
 | [`delivery-delay-alert/`](delivery-delay-alert) | Daily late-delivery report for the team and reminders to suppliers | SQL · Python |
 
-The code projects are rebuilt from scripts I wrote at work. Each README says what was original and what is new. The demo page shows the same steps with sample data. All companies, suppliers, tickets and purchase orders are invented; the real tools run on internal systems and are not published.
+`automation.html` only forwards to the main page, so older links keep working.
+
+The code projects are rebuilt from scripts I wrote at work. Each README says what was original and what is new. The demo and dashboard pages use sample data. All companies, suppliers, tickets and purchase orders are invented; the real tools run on internal systems and are not published.
 
 ## Tools shown in the demo
 
