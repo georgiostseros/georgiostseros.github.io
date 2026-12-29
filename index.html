@@ -372,49 +372,10 @@ section,[id]{scroll-margin-top:64px}
       <div class="app-bar"><b>Ops Control Panel</b><small>Demo</small></div>
       <div class="app-body">
         <div class="group">
-          <h4 class="group-title">1 · Offers and product data</h4>
-          <div class="grid g3">
-          <div class="card">
-          <h3><span class="tag g">1.1</span> Offer file analyser</h3>
-          <p class="desc">Checks a supplier offer file before upload. Runs on a sample offer with EAN, Brand, Model, Colour, Size, Qty, WSP, RRP.</p>
-          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Checks a supplier offer file before it is uploaded.</dd><dt>Steps</dt><dd>Mandatory fields, EAN length and checksum, duplicate EANs, prices (WSP above RRP, zero, decimal comma), zero quantities</dd><dt>Input</dt><dd>Offer file (Excel or CSV in the live tool) and an optional buyer comment</dd><dt>Output</dt><dd>Summary and issues by row: blocking, auto-fixed and warnings</dd></dl></details>
-          <label for="in-comment" class="desc" style="display:block;margin:8px 0 4px">Buyer comment (optional)</label>
-          <input id="in-comment" value="exclude zero-qty rows" style="width:100%;margin-bottom:10px;flex:none">
-          <div class="row" style="flex-wrap:wrap">
-            <button class="acc" id="btn-sample" type="button">Analyse sample offer</button>
-          </div>
-          
-        </div>
-          <div class="card">
-          <h3><span class="tag g">1.2</span> Article master data</h3>
-          <p class="desc">Matches, fixes and checks article master data. Missing data is listed, never guessed.</p>
-          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Works on the article master data template in three modes.</dd><dt>Steps</dt><dd>Mode 1 matches the offer information to the template by EAN · Mode 2 fixes the formatting errors from a system rejection · Mode 3 explains what is missing and why</dd><dt>Input</dt><dd>Template file plus supplier offer file or system error file</dd><dt>Output</dt><dd>Analysis, plus a filled or corrected file in modes 1 and 2</dd></dl></details>
-          <div class="row" style="flex-wrap:wrap">
-            <div class="modes" role="group" aria-label="Mode"><button type="button" class="mode" data-m="1">Mode 1 · Match information</button><button type="button" class="mode" data-m="2">Mode 2 · Fix error formatting</button><button type="button" class="mode on" data-m="3">Mode 3 · What is missing</button></div>
-            <button class="acc" id="btn-amd" type="button">Run on sample</button>
-          </div>
-        </div>
-          <div class="card">
-            <h3><span class="tag g">1.3</span> Missing product data email</h3>
-            <p class="desc">Drafts the supplier email for missing mandatory article data, depending on the article type and data category.</p>
-            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Finds the supplier contact on the linked offer ticket and picks the email by article type (e.g. apparel, footwear, home textiles) and missing data category (material, origin, care, sizing).</dd><dt>Input</dt><dd>Data request ticket key</dd><dt>Output</dt><dd>Formatted email draft, buyer and ops team in copy</dd></dl></details>
-            <div class="row">
-              <input id="in-data" value="DAT-8812" aria-label="Data enrichment ticket key">
-              <button class="acc" id="btn-data" type="button">Draft email</button>
-            </div>
-          </div>
-          <div id="offer-out" class="output full" aria-live="polite" hidden></div>
-          <div class="output full" id="out1" aria-live="polite" hidden><h4><span id="out1-title">Output</span></h4><div id="out1-body"></div></div>
-          <div id="amd-out" class="output full" aria-live="polite" hidden></div>
-          </div>
-        </div>
-
-
-        <div class="group">
-          <h4 class="group-title">2 · Purchase orders</h4>
+          <h4 class="group-title">1 · Purchase orders</h4>
           <div class="grid g1">
           <div class="card">
-            <h3><span class="tag">2.1</span> PO creation workflow</h3>
+            <h3><span class="tag">1.1</span> PO creation workflow</h3>
             <p class="desc">Creates the purchase orders, links and processes the tickets, and marks the supplier confirmation as pending, in one run.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the full PO placement workflow, from the order ticket to the pending supplier confirmation.</dd><dt>Steps</dt><dd>Fill order fields → create the POs → close the order ticket → link it to the confirmation task → update the task: confirmation pending from supplier</dd><dt>Input</dt><dd>Order ticket key</dd><dt>Output</dt><dd>POs placed, tickets linked, confirmation task waiting for the supplier</dd></dl></details>
             <div class="row">
@@ -424,7 +385,7 @@ section,[id]{scroll-margin-top:64px}
           </div>
           <div class="card">
           <div class="report-head">
-            <h3><span class="tag">2.2</span> Purchase order status report</h3>
+            <h3><span class="tag">1.2</span> Purchase order status report</h3>
             <div class="row" style="flex:0 1 330px">
               <select id="sel-user" aria-label="Choose a user">
                 <option value="anna">Anna Keller (akeller)</option>
@@ -457,12 +418,11 @@ section,[id]{scroll-margin-top:64px}
           </div>
         </div>
 
-
         <div class="group">
-          <h4 class="group-title">3 · Supplier issues and returns</h4>
+          <h4 class="group-title">2 · Supplier issues and returns</h4>
           <div class="grid g2">
           <div class="card">
-            <h3><span class="tag o">3.1</span> Delivery issue email</h3>
+            <h3><span class="tag o">2.1</span> Delivery issue email</h3>
             <p class="desc">Processes a warehouse issue ticket and informs the supplier, with the right email for the problem category and warehouse location.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Reads the issue ticket the warehouse raised at goods receipt and picks the email by problem category (missing, unannounced, wrong or damaged items) and warehouse location.</dd><dt>Input</dt><dd>Warehouse issue ticket key</dd><dt>Output</dt><dd>Email sent to the supplier and logged on the ticket</dd></dl></details>
             <div class="row">
@@ -471,7 +431,7 @@ section,[id]{scroll-margin-top:64px}
             </div>
           </div>
           <div class="card">
-            <h3><span class="tag o">3.2</span> Credit note and ticket</h3>
+            <h3><span class="tag o">2.2</span> Credit note and ticket</h3>
             <p class="desc">Creates the credit note and pushes the ticket directly to the accounting team, with the articles file formatted properly, attached and linked.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Creates the credit note file and the accounting team's ticket from an issue ticket.</dd><dt>Steps</dt><dd>Read ticket → calculate credit value → build the articles file in the accounting format → create ticket directly in the accounting queue → attach → link</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Ticket for the accounting team with the formatted articles file attached, linked to the issue</dd></dl></details>
             <div class="row">
@@ -480,7 +440,7 @@ section,[id]{scroll-margin-top:64px}
             </div>
           </div>
           <div class="card">
-            <h3><span class="tag o">3.3</span> Destruction ticket</h3>
+            <h3><span class="tag o">2.3</span> Destruction ticket</h3>
             <p class="desc">Creates the destruction ticket for the responsible team, with the reason and evidence documented.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>For goods that cannot be sold or returned: opens the destruction ticket with all evidence.</dd><dt>Steps</dt><dd>Shows a preview first, then creates the ticket with the destruction reason, copies the evidence (photos, warehouse report), assigns it to the responsible team and links it to the issue</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Destruction ticket with reason and evidence, assigned to the responsible team and linked to the issue</dd></dl></details>
             <div class="row">
@@ -489,7 +449,7 @@ section,[id]{scroll-margin-top:64px}
             </div>
           </div>
           <div class="card">
-            <h3><span class="tag o">3.4</span> Supplier return request</h3>
+            <h3><span class="tag o">2.4</span> Supplier return request</h3>
             <p class="desc">Creates the return ticket request for the warehouse, then shares the shipment details with the supplier automatically.</p>
             <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Runs the supplier return in two parts, from the issue ticket to the supplier email.</dd><dt>Steps</dt><dd>Part 1: create the return ticket request for the warehouse (articles, quantities, reason) · Part 2: when the warehouse updates the ticket, read the shipment details (pickup date, carrier, tracking, warehouse location, articles) and email them to the supplier</dd><dt>Input</dt><dd>Issue ticket key</dd><dt>Output</dt><dd>Return request ticket for the warehouse and an automatic email to the supplier</dd></dl></details>
             <div class="row">
@@ -502,6 +462,44 @@ section,[id]{scroll-margin-top:64px}
           <div class="output" id="out3" aria-live="polite" hidden>
             <h4><span id="out3-title">Output</span></h4>
             <div id="out3-body"></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h4 class="group-title">3 · Offers and product data</h4>
+          <div class="grid g3">
+          <div class="card">
+          <h3><span class="tag g">3.1</span> Offer file analyser</h3>
+          <p class="desc">Checks a supplier offer file before upload. Runs on a sample offer with EAN, Brand, Model, Colour, Size, Qty, WSP, RRP.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Checks a supplier offer file before it is uploaded.</dd><dt>Steps</dt><dd>Mandatory fields, EAN length and checksum, duplicate EANs, prices (WSP above RRP, zero, decimal comma), zero quantities</dd><dt>Input</dt><dd>Offer file (Excel or CSV in the live tool) and an optional buyer comment</dd><dt>Output</dt><dd>Summary and issues by row: blocking, auto-fixed and warnings</dd></dl></details>
+          <label for="in-comment" class="desc" style="display:block;margin:8px 0 4px">Buyer comment (optional)</label>
+          <input id="in-comment" value="exclude zero-qty rows" style="width:100%;margin-bottom:10px;flex:none">
+          <div class="row" style="flex-wrap:wrap">
+            <button class="acc" id="btn-sample" type="button">Analyse sample offer</button>
+          </div>
+          
+        </div>
+          <div class="card">
+          <h3><span class="tag g">3.2</span> Article master data</h3>
+          <p class="desc">Matches, fixes and checks article master data. Missing data is listed, never guessed.</p>
+          <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Works on the article master data template in three modes.</dd><dt>Steps</dt><dd>Mode 1 matches the offer information to the template by EAN · Mode 2 fixes the formatting errors from a system rejection · Mode 3 explains what is missing and why</dd><dt>Input</dt><dd>Template file plus supplier offer file or system error file</dd><dt>Output</dt><dd>Analysis, plus a filled or corrected file in modes 1 and 2</dd></dl></details>
+          <div class="row" style="flex-wrap:wrap">
+            <div class="modes" role="group" aria-label="Mode"><button type="button" class="mode" data-m="1">Mode 1 · Match information</button><button type="button" class="mode" data-m="2">Mode 2 · Fix error formatting</button><button type="button" class="mode on" data-m="3">Mode 3 · What is missing</button></div>
+            <button class="acc" id="btn-amd" type="button">Run on sample</button>
+          </div>
+        </div>
+          <div class="card">
+            <h3><span class="tag g">3.3</span> Missing product data email</h3>
+            <p class="desc">Drafts the supplier email for missing mandatory article data, depending on the article type and data category.</p>
+            <details class="info"><summary>What it does</summary><dl><dt>Does</dt><dd>Finds the supplier contact on the linked offer ticket and picks the email by article type (e.g. apparel, footwear, home textiles) and missing data category (material, origin, care, sizing).</dd><dt>Input</dt><dd>Data request ticket key</dd><dt>Output</dt><dd>Formatted email draft, buyer and ops team in copy</dd></dl></details>
+            <div class="row">
+              <input id="in-data" value="DAT-8812" aria-label="Data enrichment ticket key">
+              <button class="acc" id="btn-data" type="button">Draft email</button>
+            </div>
+          </div>
+          <div id="offer-out" class="output full" aria-live="polite" hidden></div>
+          <div class="output full" id="out1" aria-live="polite" hidden><h4><span id="out1-title">Output</span></h4><div id="out1-body"></div></div>
+          <div id="amd-out" class="output full" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -730,7 +728,7 @@ Please let us know by Friday whether you prefer a return or a credit note for th
 Kind regards,
 Supply Operations · Halden Retail
 
-[Sent to the supplier and logged on ${k} · tool 3.1]`, "out3");
+[Sent to the supplier and logged on ${k} · tool 2.1]`, "out3");
 });
 $("btn-cn").addEventListener("click",()=>{
   const k = $("in-cn").value.trim()||"ISS-20431";
@@ -764,7 +762,7 @@ The full list is attached. Could you send the completed file by Wednesday?
 Kind regards,
 Supply Operations · Halden Retail
 
-[Contact found via linked offer ticket OFR-3307 · tool 1.3]`, "out1");
+[Contact found via linked offer ticket OFR-3307 · tool 3.3]`, "out1");
 });
 
 let lastReturn=null;
