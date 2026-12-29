@@ -9,9 +9,16 @@
 <meta property="og:description" content="Live demo of an ops control panel with AI agents, plus Python, SQL and Apps Script code samples.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://georgiostseros.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{
   --ink:#16202c;
@@ -577,19 +584,23 @@ section,[id]{scroll-margin-top:64px}
 </footer>
 
 <script>
+// Demo dates move with today's date (written relative to 17 Nov 2026), so the sample data never looks outdated
+function D(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function DE(n){const s=D(n);return s.slice(8,10)+"."+s.slice(5,7)+"."+s.slice(0,4);}
+function ISOW(s){const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+3-((d.getUTCDay()+6)%7));const y=d.getUTCFullYear(),j=new Date(Date.UTC(y,0,4));return y+"-W"+String(1+Math.round(((d-j)/864e5-3+((j.getUTCDay()+6)%7))/7)).padStart(2,"0");}
 const DATA = {
   anna: [
-    {t:"REC-4817", s:"Fjordline Outdoor", seg:"Men, Unisex", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 confirmed · 1 waiting for us", pos:["PO7731024","PO7731025"], act:true, fu:false, late:false},
-    {t:"REC-4799", s:"Arcadia Kids", seg:"Kids", due:"2026-11-16", win:"2026-11-30 → 2026-12-18", st:"1 waiting for us", pos:["PO7730988"], act:true, fu:false, late:false},
-    {t:"REC-4762", s:"Kestrel Sport", seg:"Boys, Kids", due:"2026-11-13", win:"2026-12-07 → 2026-12-25", st:"12 waiting for supplier", pos:["PO7729601","PO7729602","PO7729603","+9 more"], act:false, fu:true, late:true, r1:"2026-11-14"},
-    {t:"REC-4521", s:"Moreno Denim", seg:"Men", due:"2026-10-21", win:"2027-05-03 → 2027-05-21", st:"2 waiting for supplier", pos:["PO7701330","PO7701331"], act:false, fu:false, late:true, r1:"2026-10-22", r2:"2026-10-29"},
-    {t:"REC-4688", s:"Lumen Home", seg:"Home", due:"2026-12-07", win:"2027-02-01 → 2027-02-19", st:"1 waiting for supplier", pos:["PO7720410"], act:false, fu:false, late:false},
-    {t:"REC-4610", s:"Velta Shoes", seg:"Women", due:"2027-07-26", win:"2027-09-20 → 2027-10-08", st:"4 waiting for supplier", pos:["PO7712201","PO7712202","PO7712203","PO7712204"], act:false, fu:false, late:false}
+    {t:"REC-4817", s:"Fjordline Outdoor", seg:"Men, Unisex", due:D(-1), win:D(13)+" → "+D(31), st:"1 confirmed · 1 waiting for us", pos:["PO7731024","PO7731025"], act:true, fu:false, late:false},
+    {t:"REC-4799", s:"Arcadia Kids", seg:"Kids", due:D(-1), win:D(13)+" → "+D(31), st:"1 waiting for us", pos:["PO7730988"], act:true, fu:false, late:false},
+    {t:"REC-4762", s:"Kestrel Sport", seg:"Boys, Kids", due:D(-4), win:D(20)+" → "+D(38), st:"12 waiting for supplier", pos:["PO7729601","PO7729602","PO7729603","+9 more"], act:false, fu:true, late:true, r1:D(-3)},
+    {t:"REC-4521", s:"Moreno Denim", seg:"Men", due:D(-27), win:D(167)+" → "+D(185), st:"2 waiting for supplier", pos:["PO7701330","PO7701331"], act:false, fu:false, late:true, r1:D(-26), r2:D(-19)},
+    {t:"REC-4688", s:"Lumen Home", seg:"Home", due:D(20), win:D(76)+" → "+D(94), st:"1 waiting for supplier", pos:["PO7720410"], act:false, fu:false, late:false},
+    {t:"REC-4610", s:"Velta Shoes", seg:"Women", due:D(251), win:D(307)+" → "+D(325), st:"4 waiting for supplier", pos:["PO7712201","PO7712202","PO7712203","PO7712204"], act:false, fu:false, late:false}
   ],
   marco: [
-    {t:"REC-4840", s:"Birchwood & Co", seg:"Women", due:"2026-11-15", win:"2026-12-01 → 2026-12-19", st:"3 waiting for supplier", pos:["PO7733110","PO7733111","PO7733112"], act:false, fu:true, late:true, r1:"2026-11-12"},
-    {t:"REC-4831", s:"Corsa Bags", seg:"Accessories", due:"2026-11-18", win:"2026-12-14 → 2027-01-08", st:"All confirmed · ticket closed automatically", pos:["PO7732901","PO7732902"], act:false, fu:false, late:false},
-    {t:"REC-4702", s:"Northpeak Knitwear", seg:"Men, Women", due:"2027-01-12", win:"2027-03-01 → 2027-03-19", st:"1 waiting for supplier", pos:["PO7724005"], act:false, fu:false, late:false}
+    {t:"REC-4840", s:"Birchwood & Co", seg:"Women", due:D(-2), win:D(14)+" → "+D(32), st:"3 waiting for supplier", pos:["PO7733110","PO7733111","PO7733112"], act:false, fu:true, late:true, r1:D(-5)},
+    {t:"REC-4831", s:"Corsa Bags", seg:"Accessories", due:D(1), win:D(27)+" → "+D(52), st:"All confirmed · ticket closed automatically", pos:["PO7732901","PO7732902"], act:false, fu:false, late:false},
+    {t:"REC-4702", s:"Northpeak Knitwear", seg:"Men, Women", due:D(56), win:D(104)+" → "+D(122), st:"1 waiting for supplier", pos:["PO7724005"], act:false, fu:false, late:false}
   ]
 };
 const NAMES = {anna:"Anna Keller", marco:"Marco Silva"};
@@ -733,7 +744,7 @@ Supply Operations · Halden Retail
 $("btn-cn").addEventListener("click",()=>{
   const k = $("in-cn").value.trim()||"ISS-20431";
   const cn = "CRN-"+(5000+Math.floor(Math.random()*900));
-  const note = "CN-2026-"+(400+Math.floor(Math.random()*90));
+  const note = "CN-"+new Date().getFullYear()+"-"+(400+Math.floor(Math.random()*90));
   showLog("Credit note and ticket created · "+note+" · "+cn,[
     "Read "+k+": supplier Fjordline Outdoor, 30 affected items",
     "Calculated credit value from PO prices: €1,914.00",
@@ -778,10 +789,10 @@ $("btn-ret-wh").addEventListener("click",()=>{
 $("btn-ret-sup").addEventListener("click",()=>{
   const r=lastReturn||"RTN-6209";
   showText("return shipment details to supplier · "+r,
-`Read ${r} (updated by South Hub): pickup 24.11.2026, carrier Nordline Freight, 2 pallets
+`Read ${r} (updated by South Hub): pickup ${DE(7)}, carrier Nordline Freight, 2 pallets
 -----------------------------------------------------------------------
 To: returns@morenodenim.example
-Subject: Return shipment ${r} for your order, pickup 24.11.2026
+Subject: Return shipment ${r} for your order, pickup ${DE(7)}
 
 Dear Moreno Denim team,
 
@@ -789,7 +800,7 @@ Your return is ready for pickup at our South Hub warehouse:
   - MD-JEAN-31 (size 32): 28 items
   - MD-JEAN-34 (size 30): 18 items
 
-Pickup date: 24.11.2026 · Carrier: Nordline Freight · 2 pallets
+Pickup date: ${DE(7)} · Carrier: Nordline Freight · 2 pallets
 Tracking: NF-58201477
 Address: Logistics Avenue 88, 80939 Southgate, gate 4
 
@@ -811,7 +822,7 @@ $("btn-po").addEventListener("click",()=>{
   const k=$("in-po").value.trim()||"ORD-61204";
   const cf="OCF-"+(7000+Math.floor(Math.random()*900));
   showLog("PO creation workflow · "+k,[
-    "Filled order fields: supplier Moreno Denim, 2 POs, inbound week 2027-W18, warehouse South Hub",
+    "Filled order fields: supplier Moreno Denim, 2 POs, inbound week "+ISOW(D(167))+", warehouse South Hub",
     "Created 2 purchase orders: PO7741502, PO7741503",
     "Order ticket "+k+" updated with the PO numbers and closed",
     "Linked "+k+" to confirmation task "+cf,
