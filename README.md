@@ -20,19 +20,19 @@ The code projects are rebuilt from scripts I wrote at work. Each README says wha
 
 ## Tools shown in the demo
 
-Ordered like the process: offer → purchase order → delivery issues → team workload. Some tools, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.
+Ordered as in the demo: purchase orders → supplier issues and returns → offers and product data → team workload. Some tools, like the PO status report, the credit notes and the team dashboard, also run automatically on a schedule.
 
 | Tool | What it does |
 |---|---|
-| Offer file analyser | Checks EANs, prices, quantities and missing fields before upload |
-| Article master data | Matches offer information, fixes error formatting and checks what is missing; missing data is listed, never guessed |
-| Missing product data email | Drafts the supplier email for missing mandatory article data, depending on the article type and data category |
 | PO creation workflow | Creates the purchase orders, links and processes the tickets, and marks the supplier confirmation as pending, in one run |
 | PO status report | Closes confirmed tickets, alerts the user when action is needed and sends supplier reminders, with a log of 1st and 2nd reminders |
 | Delivery issue email | Processes a warehouse issue ticket and informs the supplier, with the right email for the problem category and warehouse location |
 | Credit note and ticket | Creates the credit note and pushes the ticket directly to the accounting team, with the articles file formatted properly, attached and linked |
 | Destruction ticket | Creates the destruction ticket for the responsible team, with the reason and evidence documented |
 | Supplier return request | Creates the return ticket request for the warehouse, then emails the shipment details to the supplier |
+| Offer file analyser | Checks EANs, prices, quantities and missing fields before upload |
+| Article master data | Matches offer information, fixes error formatting and checks what is missing; missing data is listed, never guessed |
+| Missing product data email | Drafts the supplier email for missing mandatory article data, depending on the article type and data category |
 | Team workload dashboard | Workload, processing time and SLA per person, today or this week, so work can be rebalanced and the SLA kept on track |
 
 ## Contact
